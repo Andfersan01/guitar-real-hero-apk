@@ -17,7 +17,6 @@
       overflow: hidden;
     }
 
-    /* Barra superior azul escura */
     header {
       background: #1d449b;
       height: 50px;
@@ -47,7 +46,6 @@
     .top-btn:active { transform: scale(0.94); opacity: 1; }
     .top-btn svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2.2; }
 
-    /* Indicador flutuante no topo */
     .hud-pill {
       position: absolute;
       top: 54px;
@@ -65,7 +63,6 @@
       white-space: nowrap;
     }
 
-    /* Área principal do braço horizontal */
     .stage {
       flex: 1;
       position: relative;
@@ -80,7 +77,6 @@
       display: block;
     }
 
-    /* Barra inferior transparente sobre o fundo azul */
     .bottom-controls {
       position: absolute;
       bottom: 10px;
@@ -103,6 +99,17 @@
       align-items: center;
     }
     .play-pause-btn svg { width: 28px; height: 28px; fill: #fff; }
+    .sound-toggle-btn {
+      pointer-events: auto;
+      background: rgba(18, 36, 82, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .save-cover-float {
       pointer-events: auto;
       background: #10b981;
@@ -116,7 +123,6 @@
       cursor: pointer;
     }
 
-    /* Guia visual da mão com dedos coloridos */
     .hand-guide {
       display: flex;
       flex-direction: column;
@@ -133,7 +139,6 @@
       margin-top: 1px;
     }
 
-    /* Modais (Menu Principal e Modal de Cifras) */
     .overlay-screen {
       position: fixed;
       inset: 0;
@@ -182,10 +187,7 @@
     }
     .mode-btn strong { display: block; font-size: 13px; margin-bottom: 1px; }
     .mode-btn span { font-size: 11px; color: #cbd5e1; display: block; }
-    .tool-row {
-      display: flex;
-      gap: 7px;
-    }
+    .tool-row { display: flex; gap: 7px; }
     .tool-btn {
       flex: 1;
       background: #1a336b;
@@ -224,7 +226,6 @@
       box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
     }
 
-    /* Estilos do Editor de Cifras */
     .chord-editor-box {
       max-width: 820px;
       width: 100%;
@@ -307,11 +308,12 @@
     <canvas id="gameCanvas"></canvas>
 
     <div class="bottom-controls">
-      <div style="display:flex; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
         <button class="play-pause-btn" id="playPauseBtn" title="Pausar / Continuar">
           <svg id="pauseIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           <svg id="playIcon" viewBox="0 0 24 24" style="display:none;"><polygon points="5,3 19,12 5,21"/></svg>
         </button>
+        <button class="sound-toggle-btn" id="guideSoundBtn">🔊 Som Guia: ON</button>
         <button class="save-cover-float" id="exportCoverBtn" style="display:none;">💾 Salvar Cover / Cifra (.json)</button>
       </div>
 
@@ -383,7 +385,7 @@
       </div>
 
       <p style="font-size:12px; color:#cbd5e1;">
-        Cole a cifra inteira com letra (ex: copiada da internet) ou digite apenas os acordes separados por espaço (ex: <strong>C G Am F</strong> ou <strong>Em C G D</strong>):
+        Cole a cifra inteira com letra ou digite os acordes separados por espaço (ex: <strong>C G Am F</strong> ou <strong>Em C G D</strong>):
       </p>
 
       <textarea id="chordsTextarea" placeholder="Exemplo 1:&#10;G                D&#10;Quando o sol bater na janela do teu quarto&#10;Em               C&#10;Lembra e vê que o caminho é um só...&#10;&#10;Exemplo 2:&#10;Am  F  C  G  Am  F  C  G"></textarea>
@@ -415,6 +417,7 @@
     const playPauseBtn = document.getElementById('playPauseBtn');
     const pauseIcon = document.getElementById('pauseIcon');
     const playIcon = document.getElementById('playIcon');
+    const guideSoundBtn = document.getElementById('guideSoundBtn');
     const exportCoverBtn = document.getElementById('exportCoverBtn');
     const cableToggleBtn = document.getElementById('cableToggleBtn');
     const inputBadge = document.getElementById('inputBadge');
@@ -436,14 +439,13 @@
     const modeLabel = document.getElementById('modeLabel');
     const detectedNoteEl = document.getElementById('detectedNote');
 
-    // Cordas na ordem visual de tablatura (0 = 1ª corda aguda 'e', 5 = 6ª corda grave 'E')
     const STRINGS = [
-      { name: 'E4', label: 'e', wound: false, thickness: 2.0 },
-      { name: 'B3', label: 'B', wound: false, thickness: 2.4 },
-      { name: 'G3', label: 'G', wound: false, thickness: 2.8 },
-      { name: 'D3', label: 'D', wound: true,  thickness: 3.4 },
-      { name: 'A2', label: 'A', wound: true,  thickness: 4.0 },
-      { name: 'E2', label: 'E', wound: true,  thickness: 4.8 }
+      { name: 'E4', label: 'e', freq: 329.63, wound: false, thickness: 2.0 },
+      { name: 'B3', label: 'B', freq: 246.94, wound: false, thickness: 2.4 },
+      { name: 'G3', label: 'G', freq: 196.00, wound: false, thickness: 2.8 },
+      { name: 'D3', label: 'D', freq: 146.83, wound: true,  thickness: 3.4 },
+      { name: 'A2', label: 'A', freq: 110.00, wound: true,  thickness: 4.0 },
+      { name: 'E2', label: 'E', freq: 82.41,  wound: true,  thickness: 4.8 }
     ];
 
     const FINGER_COLORS = {
@@ -456,36 +458,36 @@
 
     const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
-    // Dicionário de shapes de acordes (corda 0=e até 5=E) e notas válidas para reconhecimento
     const CHORD_LIBRARY = {
-      'C':   { validNotes: ['C', 'E', 'G'],  shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
-      'C7':  { validNotes: ['C', 'E', 'G', 'A#'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 3, finger: 4 }, { str: 4, fret: 3, finger: 3 }] },
-      'Cmaj7': { validNotes: ['C', 'E', 'G', 'B'], shapes: [{ str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
-      'D':   { validNotes: ['D', 'F#', 'A'], shapes: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
-      'Dm':  { validNotes: ['D', 'F', 'A'],  shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
-      'D7':  { validNotes: ['D', 'F#', 'A', 'C'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 0, fret: 2, finger: 3 }] },
-      'Dm7': { validNotes: ['D', 'F', 'A', 'C'], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }] },
-      'E':   { validNotes: ['E', 'G#', 'B'], shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
-      'Em':  { validNotes: ['E', 'G', 'B'],  shapes: [{ str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
-      'E7':  { validNotes: ['E', 'G#', 'B', 'D'], shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }] },
-      'Em7': { validNotes: ['E', 'G', 'B', 'D'], shapes: [{ str: 4, fret: 2, finger: 2 }] },
-      'F':   { validNotes: ['F', 'A', 'C'],  shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
-      'Fm':  { validNotes: ['F', 'G#', 'C'], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 1, finger: 1 }, { str: 3, fret: 3, finger: 3 }] },
-      'Fmaj7': { validNotes: ['F', 'A', 'C', 'E'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
-      'G':   { validNotes: ['G', 'B', 'D'],  shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 5, fret: 3, finger: 2 }, { str: 0, fret: 3, finger: 3 }] },
-      'Gm':  { validNotes: ['G', 'A#', 'D'], shapes: [{ str: 0, fret: 3, finger: 1 }, { str: 1, fret: 3, finger: 1 }, { str: 2, fret: 3, finger: 1 }, { str: 4, fret: 5, finger: 3 }] },
-      'G7':  { validNotes: ['G', 'B', 'D', 'F'], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 5, fret: 3, finger: 3 }] },
-      'A':   { validNotes: ['A', 'C#', 'E'], shapes: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
-      'Am':  { validNotes: ['A', 'C', 'E'],  shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }] },
-      'A7':  { validNotes: ['A', 'C#', 'E', 'G'], shapes: [{ str: 3, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
-      'Am7': { validNotes: ['A', 'C', 'E', 'G'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }] },
-      'B':   { validNotes: ['B', 'D#', 'F#'], shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 3, fret: 4, finger: 2 }, { str: 2, fret: 4, finger: 3 }, { str: 1, fret: 4, finger: 4 }] },
-      'Bm':  { validNotes: ['B', 'D', 'F#'], shapes: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 3, fret: 4, finger: 3 }, { str: 2, fret: 4, finger: 4 }] },
-      'B7':  { validNotes: ['B', 'D#', 'F#', 'A'], shapes: [{ str: 3, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }, { str: 0, fret: 2, finger: 4 }] }
+      'C':   { validNotes: ['C', 'E', 'G'],  rootNote: 'C3', shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
+      'C7':  { validNotes: ['C', 'E', 'G', 'A#'], rootNote: 'C3', shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 3, finger: 4 }, { str: 4, fret: 3, finger: 3 }] },
+      'Cmaj7': { validNotes: ['C', 'E', 'G', 'B'], rootNote: 'C3', shapes: [{ str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
+      'D':   { validNotes: ['D', 'F#', 'A'], rootNote: 'D3', shapes: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
+      'Dm':  { validNotes: ['D', 'F', 'A'],  rootNote: 'D3', shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
+      'D7':  { validNotes: ['D', 'F#', 'A', 'C'], rootNote: 'D3', shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 0, fret: 2, finger: 3 }] },
+      'Dm7': { validNotes: ['D', 'F', 'A', 'C'], rootNote: 'D3', shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }] },
+      'E':   { validNotes: ['E', 'G#', 'B'], rootNote: 'E2', shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
+      'Em':  { validNotes: ['E', 'G', 'B'],  rootNote: 'E2', shapes: [{ str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
+      'E7':  { validNotes: ['E', 'G#', 'B', 'D'], rootNote: 'E2', shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }] },
+      'Em7': { validNotes: ['E', 'G', 'B', 'D'], rootNote: 'E2', shapes: [{ str: 4, fret: 2, finger: 2 }] },
+      'F':   { validNotes: ['F', 'A', 'C'],  rootNote: 'F2', shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
+      'Fm':  { validNotes: ['F', 'G#', 'C'], rootNote: 'F2', shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 1, finger: 1 }, { str: 3, fret: 3, finger: 3 }] },
+      'Fmaj7': { validNotes: ['F', 'A', 'C', 'E'], rootNote: 'F2', shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
+      'G':   { validNotes: ['G', 'B', 'D'],  rootNote: 'G2', shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 5, fret: 3, finger: 2 }, { str: 0, fret: 3, finger: 3 }] },
+      'Gm':  { validNotes: ['G', 'A#', 'D'], rootNote: 'G2', shapes: [{ str: 0, fret: 3, finger: 1 }, { str: 1, fret: 3, finger: 1 }, { str: 2, fret: 3, finger: 1 }, { str: 4, fret: 5, finger: 3 }] },
+      'G7':  { validNotes: ['G', 'B', 'D', 'F'], rootNote: 'G2', shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 5, fret: 3, finger: 3 }] },
+      'A':   { validNotes: ['A', 'C#', 'E'], rootNote: 'A2', shapes: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
+      'Am':  { validNotes: ['A', 'C', 'E'],  rootNote: 'A2', shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }] },
+      'A7':  { validNotes: ['A', 'C#', 'E', 'G'], rootNote: 'A2', shapes: [{ str: 3, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
+      'Am7': { validNotes: ['A', 'C', 'E', 'G'], rootNote: 'A2', shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }] },
+      'B':   { validNotes: ['B', 'D#', 'F#'], rootNote: 'B2', shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 3, fret: 4, finger: 2 }, { str: 2, fret: 4, finger: 3 }, { str: 1, fret: 4, finger: 4 }] },
+      'Bm':  { validNotes: ['B', 'D', 'F#'], rootNote: 'B2', shapes: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 3, fret: 4, finger: 3 }, { str: 2, fret: 4, finger: 4 }] },
+      'B7':  { validNotes: ['B', 'D#', 'F#', 'A'], rootNote: 'B2', shapes: [{ str: 3, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }, { str: 0, fret: 2, finger: 4 }] }
     };
 
     let gameMode = 'learn';
     let cableConnected = false;
+    let guideSoundEnabled = true;
     let audioCtx, analyser, buffer, mediaStream;
     let currentDetectedNote = null;
     let lastRecordedNote = null;
@@ -504,13 +506,117 @@
     let lastSpawn = 0;
     let chartIndex = 0;
 
+    // Cache para ficheiros de áudio reais se forem adicionados em www/sounds/
+    const sampleCache = {};
+
     const stars = Array.from({ length: 18 }, () => ({
       x: Math.random(),
       y: Math.random() * 0.25,
       r: Math.random() * 1.8 + 0.8
     }));
 
-    // Extrai acordes válidos de qualquer texto ou cifra colada
+    // Converte nome da nota (ex: 'E2', 'G#3') para frequência em Hz
+    function noteToFreq(noteName) {
+      const match = noteName.match(/^([A-G]#?)(\d)$/);
+      if (!match) return 110;
+      const semitone = NOTE_NAMES.indexOf(match[1]);
+      const octave = parseInt(match[2], 10);
+      const midi = (octave + 1) * 12 + semitone;
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    // Sintetizador realista de corda de violão (Karplus-Strong) + suporte a MP3 em www/sounds/
+    function playGuitarNote(noteName, delaySec = 0) {
+      if (!guideSoundEnabled || !audioCtx) return;
+
+      // Tenta tocar arquivo MP3 real se existir em www/sounds/<nota>.mp3
+      if (sampleCache[noteName] === undefined) {
+        const audio = new Audio(`sounds/${noteName}.mp3`);
+        audio.addEventListener('canplaythrough', () => { sampleCache[noteName] = `sounds/${noteName}.mp3`; }, { once: true });
+        audio.addEventListener('error', () => { sampleCache[noteName] = null; }, { once: true });
+      }
+      if (sampleCache[noteName]) {
+        setTimeout(() => {
+          const el = new Audio(sampleCache[noteName]);
+          el.volume = 0.85;
+          el.play().catch(() => {});
+        }, delaySec * 1000);
+        return;
+      }
+
+      // Síntese Karplus-Strong (simula corda de aço/nylon dedilhada)
+      const freq = noteToFreq(noteName);
+      const sampleRate = audioCtx.sampleRate;
+      const period = Math.max(2, Math.round(sampleRate / freq));
+      const duration = 1.6;
+      const totalSamples = Math.floor(sampleRate * duration);
+      const audioBuffer = audioCtx.createBuffer(1, totalSamples, sampleRate);
+      const data = audioBuffer.getChannelData(0);
+
+      // Excitação inicial da palheta/dedo
+      const ring = new Float32Array(period);
+      for (let i = 0; i < period; i++) {
+        ring[i] = (Math.random() * 2 - 1);
+      }
+
+      let idx = 0;
+      const decay = 0.994;
+      for (let i = 0; i < totalSamples; i++) {
+        const nextIdx = (idx + 1) % period;
+        const avg = 0.5 * (ring[idx] + ring[nextIdx]) * decay;
+        ring[idx] = avg;
+        data[i] = avg;
+        idx = nextIdx;
+      }
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = audioBuffer;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.42, audioCtx.currentTime + delaySec);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delaySec + duration);
+
+      src.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(audioCtx.currentTime + delaySec);
+    }
+
+    // Toca um acorde dedilhado (rasgueado suave corda por corda)
+    function playGuitarChord(chordName) {
+      if (!guideSoundEnabled || !audioCtx) return;
+      const info = getChordData(chordName);
+      const openMidi = [64, 59, 55, 50, 45, 40]; // e, B, G, D, A, E
+      // Ordena das cordas mais graves para as agudas
+      const sorted = [...info.shapes].sort((a, b) => b.str - a.str);
+      sorted.forEach((sh, index) => {
+        const midi = openMidi[sh.str] + sh.fret;
+        const noteName = NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
+        playGuitarNote(noteName, index * 0.055);
+      });
+    }
+
+    // Permite clicar/tocar diretamente nas 6 cordas da tela para ouvir o som (afinador de ouvido)
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!audioCtx) return;
+      const rect = canvas.getBoundingClientRect();
+      const y = e.clientY - rect.top;
+      const boardTop = canvas.height * 0.14;
+      const boardHeight = canvas.height * 0.62;
+      if (y >= boardTop && y <= boardTop + boardHeight) {
+        const stringSpacing = boardHeight / 7;
+        const idx = Math.round((y - boardTop) / stringSpacing) - 1;
+        if (idx >= 0 && idx < 6) {
+          playGuitarNote(STRINGS[idx].name);
+          currentFretDisplay = `${STRINGS[idx].label} (${STRINGS[idx].name})`;
+        }
+      }
+    });
+
+    guideSoundBtn.addEventListener('click', () => {
+      guideSoundEnabled = !guideSoundEnabled;
+      guideSoundBtn.textContent = guideSoundEnabled ? '🔊 Som Guia: ON' : '🔇 Som Guia: OFF';
+    });
+
     function parseChordsFromText(rawText) {
       const tokens = rawText
         .replace(/[|()[\],.;:!?]/g, ' ')
@@ -524,13 +630,11 @@
       for (const tok of tokens) {
         const match = tok.match(chordRegex);
         if (match) {
-          // Normaliza bemol para sustenido equivalente se necessário
           let root = match[1] + (match[2] || '');
           const flatMap = { 'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#' };
           if (flatMap[root]) root = flatMap[root];
           const quality = match[3] || '';
-          const cleanChord = root + quality;
-          extracted.push(cleanChord);
+          extracted.push(root + quality);
         }
       }
       return extracted;
@@ -538,7 +642,6 @@
 
     function getChordData(chordName) {
       if (CHORD_LIBRARY[chordName]) return CHORD_LIBRARY[chordName];
-      // Fallback genérico baseado na nota raiz (ex: F#m, C#m, etc.)
       const rootMatch = chordName.match(/^([A-G]#?)(m)?/);
       const root = rootMatch ? rootMatch[1] : 'E';
       const isMinor = Boolean(rootMatch && rootMatch[2]);
@@ -547,7 +650,6 @@
       const fifthIdx = (rootIdx + 7) % 12;
       const validNotes = [NOTE_NAMES[rootIdx], NOTE_NAMES[thirdIdx], NOTE_NAMES[fifthIdx]];
 
-      // Calcula casa na 6ª corda (E2)
       const fretOnE = (rootIdx - 4 + 12) % 12;
       const fret = fretOnE === 0 ? 0 : fretOnE;
       return {
@@ -589,7 +691,6 @@
       }
 
       const bpm = Math.max(30, Math.min(220, parseInt(bpmInput.value, 10) || 80));
-      // Cada acorde dura 1 compasso (4 tempos) no BPM escolhido
       const secondsPerChord = (60 / bpm) * 4;
 
       loadedCoverChart = chords.map((chordName, idx) => ({
@@ -808,7 +909,8 @@
         finger: 0,
         x: canvas.width + 30,
         hit: false,
-        missed: false
+        missed: false,
+        playedGuide: false
       });
     }
 
@@ -880,7 +982,7 @@
         ctx.fillText(str.label, 24, y + 4);
       }
 
-      const pillW = 76;
+      const pillW = 92;
       const pillH = 22;
       const pillX = w / 2 - pillW / 2;
       const pillY = boardTop + boardHeight - pillH / 2 - 4;
@@ -891,15 +993,14 @@
       ctx.fill();
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 13px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(currentFretDisplay, pillX + 12, pillY + 15);
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(currentFretDisplay, pillX + pillW / 2, pillY + 15);
     }
 
     function checkHit(n) {
       if (!currentDetectedNote) return false;
       if (n.type === 'chord') {
-        // Extrai apenas o nome da nota sem a oitava (ex: 'C4' -> 'C')
         const detectedBase = currentDetectedNote.replace(/\d+$/, '');
         return n.validNotes.includes(detectedBase);
       }
@@ -932,6 +1033,13 @@
         if (nextItem) {
           waitingForPlayer = true;
           currentFretDisplay = nextItem.type === 'chord' ? nextItem.chord : String(nextItem.fret ?? 0);
+
+          // Toca o som de referência uma vez quando a nota/acorde para na linha
+          if (!nextItem.playedGuide) {
+            nextItem.playedGuide = true;
+            if (nextItem.type === 'chord') playGuitarChord(nextItem.chord);
+            else playGuitarNote(nextItem.targetNote);
+          }
         }
         if (waitingForPlayer && bgAudio.src && !bgAudio.paused) {
           bgAudio.pause();
@@ -954,7 +1062,8 @@
                 validNotes: chordInfo.validNotes,
                 x: w + 40,
                 hit: false,
-                missed: false
+                missed: false,
+                playedGuide: false
               });
             } else {
               const pos = getNotePosition(item.note);
@@ -966,7 +1075,8 @@
                 finger: item.finger ?? pos.finger,
                 x: w + 30,
                 hit: false,
-                missed: false
+                missed: false,
+                playedGuide: false
               });
             }
             chartIndex++;
@@ -1011,7 +1121,6 @@
 
         if (!n.hit) {
           if (n.type === 'chord') {
-            // Desenha bloco vertical do acorde com nome no topo e dedos nas cordas
             ctx.fillStyle = n.missed ? 'rgba(82,82,91,0.35)' : 'rgba(56, 189, 248, 0.22)';
             ctx.strokeStyle = n.missed ? '#71717a' : '#38bdf8';
             ctx.lineWidth = 2;
@@ -1020,13 +1129,11 @@
             ctx.fill();
             ctx.stroke();
 
-            // Nome do acorde acima do braço
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 15px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(n.chord, n.x, boardTop - 6);
 
-            // Bolinhas coloridas de cada dedo nas cordas do acorde
             for (const sh of n.shapes) {
               const sy = boardTop + stringSpacing * (sh.str + 1);
               ctx.fillStyle = n.missed ? '#52525b' : (FINGER_COLORS[sh.finger] || '#22c55e');
