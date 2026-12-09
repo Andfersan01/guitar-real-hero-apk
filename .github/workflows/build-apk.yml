@@ -29,10 +29,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Adicionar permissão de Microfone no AndroidManifest
+      - name: Configurar Permissões e Modo Horizontal no AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" \/>/' $MANIFEST
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity"\n            android:screenOrientation="landscape"/' $MANIFEST
 
       - name: Compilar APK Debug
         run: |
