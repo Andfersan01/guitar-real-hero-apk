@@ -17,10 +17,10 @@
       overflow: hidden;
     }
 
-    /* Barra superior azul escura estilo Yousician */
+    /* Barra superior azul escura */
     header {
       background: #1d449b;
-      height: 54px;
+      height: 50px;
       padding: 0 24px;
       display: flex;
       justify-content: space-between;
@@ -45,24 +45,24 @@
       opacity: 0.92;
     }
     .top-btn:active { transform: scale(0.94); opacity: 1; }
-    .top-btn svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.2; }
+    .top-btn svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2.2; }
 
-    /* Indicador flutuante de nota/pontos no topo */
+    /* Indicador flutuante no topo */
     .hud-pill {
       position: absolute;
-      top: 58px;
+      top: 54px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(18, 36, 82, 0.85);
+      background: rgba(18, 36, 82, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 4px 14px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
       display: flex;
-      gap: 14px;
+      gap: 12px;
       z-index: 4;
-      backdrop-filter: blur(4px);
+      white-space: nowrap;
     }
 
     /* Área principal do braço horizontal */
@@ -83,7 +83,7 @@
     /* Barra inferior transparente sobre o fundo azul */
     .bottom-controls {
       position: absolute;
-      bottom: 12px;
+      bottom: 10px;
       left: 20px;
       right: 20px;
       display: flex;
@@ -98,10 +98,9 @@
       border: none;
       color: #fff;
       cursor: pointer;
-      padding: 6px;
+      padding: 4px;
       display: flex;
       align-items: center;
-      gap: 10px;
     }
     .play-pause-btn svg { width: 28px; height: 28px; fill: #fff; }
     .save-cover-float {
@@ -117,13 +116,13 @@
       cursor: pointer;
     }
 
-    /* Guia visual da mão com dedos coloridos no canto inferior direito */
+    /* Guia visual da mão com dedos coloridos */
     .hand-guide {
       display: flex;
       flex-direction: column;
       align-items: center;
       background: rgba(16, 35, 78, 0.45);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 12px;
     }
     .hand-legend {
@@ -131,48 +130,47 @@
       gap: 6px;
       font-size: 9px;
       font-weight: bold;
-      margin-top: 2px;
-      color: #e2e8f0;
+      margin-top: 1px;
     }
 
-    /* Menu de Opções / Modos */
-    #menuOverlay {
+    /* Modais (Menu Principal e Modal de Cifras) */
+    .overlay-screen {
       position: fixed;
       inset: 0;
-      background: rgba(15, 29, 64, 0.96);
+      background: rgba(15, 29, 64, 0.97);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 16px 24px;
+      padding: 14px 22px;
       z-index: 20;
     }
     .menu-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
-      margin: 0 auto 12px auto;
+      margin: 0 auto 10px auto;
     }
     .menu-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-      max-width: 820px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      max-width: 860px;
       width: 100%;
       margin: 0 auto;
     }
     .col-left, .col-right {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       justify-content: space-between;
     }
     .mode-btn {
       background: #1a336b;
       border: 2px solid #2d52a3;
       color: #fff;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 10px;
       text-align: left;
       cursor: pointer;
@@ -182,36 +180,98 @@
       background: #22448f;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
-    .mode-btn strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .mode-btn strong { display: block; font-size: 13px; margin-bottom: 1px; }
     .mode-btn span { font-size: 11px; color: #cbd5e1; display: block; }
+    .tool-row {
+      display: flex;
+      gap: 7px;
+    }
     .tool-btn {
+      flex: 1;
       background: #1a336b;
       border: 1px solid #3b66c4;
       color: #fff;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
       text-align: center;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .tool-btn.active {
       background: #0f5132;
       border-color: #34d399;
       color: #6ee7b7;
     }
+    .tool-btn.chord-highlight {
+      background: #312e81;
+      border-color: #818cf8;
+      color: #e0e7ff;
+    }
     .primary-btn {
       background: #22c55e;
       color: #fff;
       border: none;
-      padding: 12px 20px;
-      font-size: 15px;
+      padding: 11px 18px;
+      font-size: 14px;
       font-weight: bold;
       border-radius: 10px;
       width: 100%;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Estilos do Editor de Cifras */
+    .chord-editor-box {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      background: #0f1d40;
+      border: 2px solid #3b66c4;
+      border-radius: 10px;
+      color: #fff;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      resize: none;
+      user-select: text;
+    }
+    .chord-controls-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .bpm-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1a336b;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .bpm-box input {
+      width: 56px;
+      background: #0f1d40;
+      border: 1px solid #3b66c4;
+      color: #fff;
+      padding: 4px;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: bold;
+      user-select: text;
     }
     input[type="file"] { display: none; }
   </style>
@@ -240,7 +300,7 @@
     <span>PTS: <strong id="score">0</strong></span>
     <span>COMBO: <strong id="combo">0</strong>x</span>
     <span id="inputBadge" style="color:#fbbf24;">🎙️ MIC</span>
-    <span id="detectedNote" style="color:#4ade80;">Nota: --</span>
+    <span id="detectedNote" style="color:#4ade80;">Som: --</span>
   </div>
 
   <div class="stage">
@@ -252,23 +312,16 @@
           <svg id="pauseIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           <svg id="playIcon" viewBox="0 0 24 24" style="display:none;"><polygon points="5,3 19,12 5,21"/></svg>
         </button>
-        <button class="save-cover-float" id="exportCoverBtn" style="display:none;">💾 Salvar Cover (.json)</button>
+        <button class="save-cover-float" id="exportCoverBtn" style="display:none;">💾 Salvar Cover / Cifra (.json)</button>
       </div>
 
-      <!-- Mão guia com dedos coloridos no canto inferior direito -->
       <div class="hand-guide">
-        <svg width="46" height="54" viewBox="0 0 64 76">
-          <!-- Palma -->
+        <svg width="42" height="50" viewBox="0 0 64 76">
           <path d="M18 36 C16 48 20 62 32 64 C44 64 48 52 48 38 L48 34 L18 34 Z" fill="#f8fafc"/>
-          <!-- Polegar -->
           <path d="M18 44 C10 40 8 32 12 29 C15 27 19 32 21 38 Z" fill="#e2e8f0"/>
-          <!-- Dedo 1: Indicador (Amarelo/Laranja) -->
           <rect x="18" y="12" width="6.5" height="24" rx="3.2" fill="#f59e0b"/>
-          <!-- Dedo 2: Médio (Azul) -->
           <rect x="26" y="6" width="6.5" height="30" rx="3.2" fill="#0ea5e9"/>
-          <!-- Dedo 3: Anelar (Roxo/Rosa) -->
           <rect x="34" y="9" width="6.5" height="27" rx="3.2" fill="#d946ef"/>
-          <!-- Dedo 4: Mínimo (Vermelho/Coral) -->
           <rect x="42" y="16" width="6" height="20" rx="3" fill="#f43f5e"/>
         </svg>
         <div class="hand-legend">
@@ -281,8 +334,8 @@
     </div>
   </div>
 
-  <!-- Menu de Seleção de Modos e Configurações -->
-  <div id="menuOverlay">
+  <!-- Menu Principal -->
+  <div class="overlay-screen" id="menuOverlay">
     <div class="menu-header">
       <h2>🎸 Guitar Real Hero</h2>
       <span id="selectedFilesInfo" style="font-size:12px; color:#38bdf8;">Treino padrão ativo</span>
@@ -292,7 +345,7 @@
       <div class="col-left">
         <div class="mode-btn selected" data-mode="learn">
           <strong>🎓 Modo Aprendizado</strong>
-          <span>A pista pausa na linha até você tocar a nota certa no instrumento.</span>
+          <span>A pista pausa na linha até você tocar a nota ou acorde certo.</span>
         </div>
         <div class="mode-btn" data-mode="challenge">
           <strong>🔥 Modo Desafio</strong>
@@ -305,15 +358,46 @@
       </div>
 
       <div class="col-right">
-        <button class="tool-btn" id="cableToggleBtn">🔌 Conectar Cabo: OFF</button>
-        <label class="tool-btn" for="audioFileInput">🎵 Escolher Música do Celular</label>
-        <input type="file" id="audioFileInput" accept="audio/*" />
+        <button class="tool-btn chord-highlight" id="openChordsModalBtn">🎼 Colocar Cifras da Música</button>
 
-        <label class="tool-btn" for="coverFileInput">📂 Carregar Cover (.json)</label>
+        <div class="tool-row">
+          <button class="tool-btn" id="cableToggleBtn">🔌 Cabo: OFF</button>
+          <label class="tool-btn" for="audioFileInput">🎵 Música MP3</label>
+          <input type="file" id="audioFileInput" accept="audio/*" />
+        </div>
+
+        <label class="tool-btn" for="coverFileInput">📂 Carregar Cover / Cifra (.json)</label>
         <input type="file" id="coverFileInput" accept=".json,application/json" />
 
         <button class="primary-btn" id="startBtn">▶ Tocar Agora</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal para Colocar Cifras da Música -->
+  <div class="overlay-screen" id="chordsOverlay" style="display:none;">
+    <div class="chord-editor-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>🎼 Colocar Cifras da Música</h3>
+        <button class="tool-btn" id="closeChordsBtn" style="flex:none; padding:6px 14px;">✕ Voltar</button>
+      </div>
+
+      <p style="font-size:12px; color:#cbd5e1;">
+        Cole a cifra inteira com letra (ex: copiada da internet) ou digite apenas os acordes separados por espaço (ex: <strong>C G Am F</strong> ou <strong>Em C G D</strong>):
+      </p>
+
+      <textarea id="chordsTextarea" placeholder="Exemplo 1:&#10;G                D&#10;Quando o sol bater na janela do teu quarto&#10;Em               C&#10;Lembra e vê que o caminho é um só...&#10;&#10;Exemplo 2:&#10;Am  F  C  G  Am  F  C  G"></textarea>
+
+      <div class="chord-controls-bar">
+        <div class="bpm-box">
+          <span>Velocidade (BPM):</span>
+          <input type="number" id="bpmInput" value="80" min="30" max="220" />
+        </div>
+        <button class="tool-btn" id="previewChordsBtn">🔍 Detectar Acordes</button>
+        <button class="primary-btn" id="applyChordsBtn" style="flex:1;">✅ Usar Essa Cifra</button>
+      </div>
+
+      <div id="detectedChordsPreview" style="font-size:12px; color:#4ade80; min-height:18px;"></div>
     </div>
   </div>
 
@@ -323,6 +407,7 @@
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const menuOverlay = document.getElementById('menuOverlay');
+    const chordsOverlay = document.getElementById('chordsOverlay');
     const startBtn = document.getElementById('startBtn');
     const exitBtn = document.getElementById('exitBtn');
     const restartBtn = document.getElementById('restartBtn');
@@ -338,12 +423,20 @@
     const selectedFilesInfo = document.getElementById('selectedFilesInfo');
     const bgAudio = document.getElementById('bgAudio');
 
+    const openChordsModalBtn = document.getElementById('openChordsModalBtn');
+    const closeChordsBtn = document.getElementById('closeChordsBtn');
+    const chordsTextarea = document.getElementById('chordsTextarea');
+    const bpmInput = document.getElementById('bpmInput');
+    const previewChordsBtn = document.getElementById('previewChordsBtn');
+    const applyChordsBtn = document.getElementById('applyChordsBtn');
+    const detectedChordsPreview = document.getElementById('detectedChordsPreview');
+
     const scoreEl = document.getElementById('score');
     const comboEl = document.getElementById('combo');
     const modeLabel = document.getElementById('modeLabel');
     const detectedNoteEl = document.getElementById('detectedNote');
 
-    // Ordem visual de tablatura (igual ao print: 1ª corda aguda no topo, 6ª grave embaixo)
+    // Cordas na ordem visual de tablatura (0 = 1ª corda aguda 'e', 5 = 6ª corda grave 'E')
     const STRINGS = [
       { name: 'E4', label: 'e', wound: false, thickness: 2.0 },
       { name: 'B3', label: 'B', wound: false, thickness: 2.4 },
@@ -353,7 +446,6 @@
       { name: 'E2', label: 'E', wound: true,  thickness: 4.8 }
     ];
 
-    // Cores dos dedos (1=Laranja, 2=Azul, 3=Roxo, 4=Coral, 0=Verde solta)
     const FINGER_COLORS = {
       0: '#22c55e',
       1: '#f59e0b',
@@ -363,6 +455,34 @@
     };
 
     const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+    // Dicionário de shapes de acordes (corda 0=e até 5=E) e notas válidas para reconhecimento
+    const CHORD_LIBRARY = {
+      'C':   { validNotes: ['C', 'E', 'G'],  shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
+      'C7':  { validNotes: ['C', 'E', 'G', 'A#'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 3, finger: 4 }, { str: 4, fret: 3, finger: 3 }] },
+      'Cmaj7': { validNotes: ['C', 'E', 'G', 'B'], shapes: [{ str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
+      'D':   { validNotes: ['D', 'F#', 'A'], shapes: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
+      'Dm':  { validNotes: ['D', 'F', 'A'],  shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
+      'D7':  { validNotes: ['D', 'F#', 'A', 'C'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 0, fret: 2, finger: 3 }] },
+      'Dm7': { validNotes: ['D', 'F', 'A', 'C'], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }] },
+      'E':   { validNotes: ['E', 'G#', 'B'], shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
+      'Em':  { validNotes: ['E', 'G', 'B'],  shapes: [{ str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
+      'E7':  { validNotes: ['E', 'G#', 'B', 'D'], shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }] },
+      'Em7': { validNotes: ['E', 'G', 'B', 'D'], shapes: [{ str: 4, fret: 2, finger: 2 }] },
+      'F':   { validNotes: ['F', 'A', 'C'],  shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
+      'Fm':  { validNotes: ['F', 'G#', 'C'], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 1, finger: 1 }, { str: 3, fret: 3, finger: 3 }] },
+      'Fmaj7': { validNotes: ['F', 'A', 'C', 'E'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
+      'G':   { validNotes: ['G', 'B', 'D'],  shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 5, fret: 3, finger: 2 }, { str: 0, fret: 3, finger: 3 }] },
+      'Gm':  { validNotes: ['G', 'A#', 'D'], shapes: [{ str: 0, fret: 3, finger: 1 }, { str: 1, fret: 3, finger: 1 }, { str: 2, fret: 3, finger: 1 }, { str: 4, fret: 5, finger: 3 }] },
+      'G7':  { validNotes: ['G', 'B', 'D', 'F'], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 5, fret: 3, finger: 3 }] },
+      'A':   { validNotes: ['A', 'C#', 'E'], shapes: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
+      'Am':  { validNotes: ['A', 'C', 'E'],  shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }] },
+      'A7':  { validNotes: ['A', 'C#', 'E', 'G'], shapes: [{ str: 3, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
+      'Am7': { validNotes: ['A', 'C', 'E', 'G'], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }] },
+      'B':   { validNotes: ['B', 'D#', 'F#'], shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 3, fret: 4, finger: 2 }, { str: 2, fret: 4, finger: 3 }, { str: 1, fret: 4, finger: 4 }] },
+      'Bm':  { validNotes: ['B', 'D', 'F#'], shapes: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 3, fret: 4, finger: 3 }, { str: 2, fret: 4, finger: 4 }] },
+      'B7':  { validNotes: ['B', 'D#', 'F#', 'A'], shapes: [{ str: 3, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }, { str: 0, fret: 2, finger: 4 }] }
+    };
 
     let gameMode = 'learn';
     let cableConnected = false;
@@ -384,12 +504,105 @@
     let lastSpawn = 0;
     let chartIndex = 0;
 
-    // Partículas decorativas no céu azul
     const stars = Array.from({ length: 18 }, () => ({
       x: Math.random(),
       y: Math.random() * 0.25,
       r: Math.random() * 1.8 + 0.8
     }));
+
+    // Extrai acordes válidos de qualquer texto ou cifra colada
+    function parseChordsFromText(rawText) {
+      const tokens = rawText
+        .replace(/[|()[\],.;:!?]/g, ' ')
+        .split(/\s+/)
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      const chordRegex = /^([A-G])(#|b)?(m|maj7|m7|7|sus4|sus2|dim|add9|9)?(\/[A-G](#|b)?)?$/;
+      const extracted = [];
+
+      for (const tok of tokens) {
+        const match = tok.match(chordRegex);
+        if (match) {
+          // Normaliza bemol para sustenido equivalente se necessário
+          let root = match[1] + (match[2] || '');
+          const flatMap = { 'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#' };
+          if (flatMap[root]) root = flatMap[root];
+          const quality = match[3] || '';
+          const cleanChord = root + quality;
+          extracted.push(cleanChord);
+        }
+      }
+      return extracted;
+    }
+
+    function getChordData(chordName) {
+      if (CHORD_LIBRARY[chordName]) return CHORD_LIBRARY[chordName];
+      // Fallback genérico baseado na nota raiz (ex: F#m, C#m, etc.)
+      const rootMatch = chordName.match(/^([A-G]#?)(m)?/);
+      const root = rootMatch ? rootMatch[1] : 'E';
+      const isMinor = Boolean(rootMatch && rootMatch[2]);
+      const rootIdx = NOTE_NAMES.indexOf(root);
+      const thirdIdx = (rootIdx + (isMinor ? 3 : 4)) % 12;
+      const fifthIdx = (rootIdx + 7) % 12;
+      const validNotes = [NOTE_NAMES[rootIdx], NOTE_NAMES[thirdIdx], NOTE_NAMES[fifthIdx]];
+
+      // Calcula casa na 6ª corda (E2)
+      const fretOnE = (rootIdx - 4 + 12) % 12;
+      const fret = fretOnE === 0 ? 0 : fretOnE;
+      return {
+        validNotes,
+        shapes: [
+          { str: 5, fret, finger: fret > 0 ? 1 : 0 },
+          { str: 4, fret: fret + 2, finger: 3 },
+          { str: 3, fret: fret + 2, finger: 4 }
+        ]
+      };
+    }
+
+    openChordsModalBtn.addEventListener('click', () => {
+      menuOverlay.style.display = 'none';
+      chordsOverlay.style.display = 'flex';
+    });
+
+    closeChordsBtn.addEventListener('click', () => {
+      chordsOverlay.style.display = 'none';
+      menuOverlay.style.display = 'flex';
+    });
+
+    previewChordsBtn.addEventListener('click', () => {
+      const chords = parseChordsFromText(chordsTextarea.value);
+      if (chords.length === 0) {
+        detectedChordsPreview.style.color = '#f87171';
+        detectedChordsPreview.textContent = 'Nenhum acorde reconhecido. Digite acordes como C, G, Am, F, Dm...';
+      } else {
+        detectedChordsPreview.style.color = '#4ade80';
+        detectedChordsPreview.textContent = `✅ ${chords.length} acordes encontrados: ${chords.join(' → ')}`;
+      }
+    });
+
+    applyChordsBtn.addEventListener('click', () => {
+      const chords = parseChordsFromText(chordsTextarea.value);
+      if (chords.length === 0) {
+        alert('Cole ou digite pelo menos um acorde válido (ex: C G Am F).');
+        return;
+      }
+
+      const bpm = Math.max(30, Math.min(220, parseInt(bpmInput.value, 10) || 80));
+      // Cada acorde dura 1 compasso (4 tempos) no BPM escolhido
+      const secondsPerChord = (60 / bpm) * 4;
+
+      loadedCoverChart = chords.map((chordName, idx) => ({
+        time: Number((1.5 + idx * secondsPerChord).toFixed(2)),
+        type: 'chord',
+        chord: chordName
+      }));
+
+      loadedSongName = `Cifra (${chords.slice(0, 4).join('-')})`;
+      selectedFilesInfo.textContent = `🎼 Cifra pronta: ${chords.length} acordes (${bpm} BPM)`;
+      chordsOverlay.style.display = 'none';
+      menuOverlay.style.display = 'flex';
+    });
 
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -401,7 +614,7 @@
 
     cableToggleBtn.addEventListener('click', () => {
       cableConnected = !cableConnected;
-      cableToggleBtn.textContent = cableConnected ? '🔌 Cabo Conectado: ON' : '🔌 Conectar Cabo: OFF';
+      cableToggleBtn.textContent = cableConnected ? '🔌 Cabo: ON' : '🔌 Cabo: OFF';
       cableToggleBtn.classList.toggle('active', cableConnected);
       inputBadge.textContent = cableConnected ? '🔌 CABO' : '🎙️ MIC';
       inputBadge.style.color = cableConnected ? '#4ade80' : '#fbbf24';
@@ -424,9 +637,9 @@
           const data = JSON.parse(ev.target.result);
           if (Array.isArray(data.notes)) {
             loadedCoverChart = data.notes;
-            selectedFilesInfo.textContent = `📂 Cover "${data.title || 'Sem título'}" (${data.notes.length} notas)`;
+            selectedFilesInfo.textContent = `📂 "${data.title || 'Sem título'}" (${data.notes.length} eventos)`;
           } else {
-            alert('Arquivo de cover inválido.');
+            alert('Arquivo de cover/cifra inválido.');
           }
         } catch {
           alert('Erro ao ler o arquivo JSON.');
@@ -514,15 +727,14 @@
       }
     }
 
-    // Calcula corda, casa (fret) e dedo sugerido para qualquer nota
     function getNotePosition(noteName) {
       const openNotes = [
-        { str: 0, midi: 64 }, // E4
-        { str: 1, midi: 59 }, // B3
-        { str: 2, midi: 55 }, // G3
-        { str: 3, midi: 50 }, // D3
-        { str: 4, midi: 45 }, // A2
-        { str: 5, midi: 40 }  // E2
+        { str: 0, midi: 64 },
+        { str: 1, midi: 59 },
+        { str: 2, midi: 55 },
+        { str: 3, midi: 50 },
+        { str: 4, midi: 45 },
+        { str: 5, midi: 40 }
       ];
       const match = noteName.match(/^([A-G]#?)(\d)$/);
       if (!match) return { stringIndex: 5, fret: 0, finger: 0 };
@@ -547,7 +759,7 @@
         const note = freqToNote(freq);
         if (note) {
           currentDetectedNote = note;
-          detectedNoteEl.textContent = `Nota: ${note}`;
+          detectedNoteEl.textContent = `Som: ${note}`;
 
           if (gameMode === 'creative') {
             const now = performance.now();
@@ -555,12 +767,14 @@
               const pos = getNotePosition(note);
               recordedCover.push({
                 time: Number(elapsedSec.toFixed(2)),
+                type: 'note',
                 note: note,
                 stringIndex: pos.stringIndex,
                 fret: pos.fret,
                 finger: pos.finger
               });
               notes.push({
+                type: 'note',
                 stringIndex: pos.stringIndex,
                 targetNote: note,
                 fret: pos.fret,
@@ -581,12 +795,13 @@
         }
       }
       currentDetectedNote = null;
-      detectedNoteEl.textContent = `Nota: --`;
+      detectedNoteEl.textContent = `Som: --`;
     }
 
     function spawnRandomNote() {
       const stringIndex = Math.floor(Math.random() * STRINGS.length);
       notes.push({
+        type: 'note',
         stringIndex,
         targetNote: STRINGS[stringIndex].name,
         fret: 0,
@@ -598,7 +813,6 @@
     }
 
     function drawFretboard(w, h, boardTop, boardHeight, hitX) {
-      // Estrelinhas no topo azul
       ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
       for (const s of stars) {
         ctx.beginPath();
@@ -606,16 +820,13 @@
         ctx.fill();
       }
 
-      // Fundo escuro do braço do instrumento (horizontal de ponta a ponta)
       ctx.fillStyle = '#333333';
       ctx.fillRect(0, boardTop, w, boardHeight);
 
-      // Bordas superior e inferior do braço
       ctx.fillStyle = '#222222';
       ctx.fillRect(0, boardTop, w, 4);
       ctx.fillRect(0, boardTop + boardHeight - 4, w, 4);
 
-      // Linha vertical de acerto na esquerda (pestana / zona de toque)
       ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
       ctx.fillRect(hitX - 24, boardTop, 48, boardHeight);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
@@ -625,14 +836,12 @@
       ctx.lineTo(hitX, boardTop + boardHeight);
       ctx.stroke();
 
-      // Desenha as 6 cordas horizontais (3 prateadas lisas em cima + 3 douradas texturizadas embaixo)
       const stringSpacing = boardHeight / 7;
       for (let i = 0; i < 6; i++) {
         const y = boardTop + stringSpacing * (i + 1);
         const str = STRINGS[i];
 
         if (!str.wound) {
-          // Cordas agudas prateadas/brancas lisas
           ctx.strokeStyle = '#e5e7eb';
           ctx.lineWidth = str.thickness;
           ctx.setLineDash([]);
@@ -641,7 +850,6 @@
           ctx.lineTo(w, y);
           ctx.stroke();
         } else {
-          // Cordas graves douradas/bronze com textura enrolada
           ctx.strokeStyle = '#926c29';
           ctx.lineWidth = str.thickness + 1;
           ctx.setLineDash([]);
@@ -660,21 +868,18 @@
           ctx.setLineDash([]);
         }
 
-        // Alvo na zona de acerto
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(hitX, y, 13, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Letra da corda na ponta esquerda
         ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
         ctx.font = 'bold 11px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(str.label, 24, y + 4);
       }
 
-      // Pílula cinza com o número da casa na base do braço (igual ao "0" do print)
       const pillW = 76;
       const pillH = 22;
       const pillX = w / 2 - pillW / 2;
@@ -689,6 +894,16 @@
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(currentFretDisplay, pillX + 12, pillY + 15);
+    }
+
+    function checkHit(n) {
+      if (!currentDetectedNote) return false;
+      if (n.type === 'chord') {
+        // Extrai apenas o nome da nota sem a oitava (ex: 'C4' -> 'C')
+        const detectedBase = currentDetectedNote.replace(/\d+$/, '');
+        return n.validNotes.includes(detectedBase);
+      }
+      return currentDetectedNote === n.targetNote;
     }
 
     function gameLoop(timestamp) {
@@ -711,13 +926,12 @@
       ctx.clearRect(0, 0, w, h);
       drawFretboard(w, h, boardTop, boardHeight, hitX);
 
-      // Verifica se o Modo Aprendizado deve pausar esperando a nota certa
       let waitingForPlayer = false;
       if (gameMode === 'learn') {
-        const nextNote = notes.find(n => !n.hit && n.x <= hitX + 8);
-        if (nextNote) {
+        const nextItem = notes.find(n => !n.hit && n.x <= hitX + 8);
+        if (nextItem) {
           waitingForPlayer = true;
-          currentFretDisplay = String(nextNote.fret ?? 0);
+          currentFretDisplay = nextItem.type === 'chord' ? nextItem.chord : String(nextItem.fret ?? 0);
         }
         if (waitingForPlayer && bgAudio.src && !bgAudio.paused) {
           bgAudio.pause();
@@ -726,22 +940,35 @@
         }
       }
 
-      // Gera notas vindo da direita para a esquerda
       if (gameMode !== 'creative' && !waitingForPlayer) {
         if (loadedCoverChart && chartIndex < loadedCoverChart.length) {
           const leadTime = 2.6;
           while (chartIndex < loadedCoverChart.length && loadedCoverChart[chartIndex].time - leadTime <= elapsedSec) {
             const item = loadedCoverChart[chartIndex];
-            const pos = getNotePosition(item.note);
-            notes.push({
-              stringIndex: item.stringIndex ?? pos.stringIndex,
-              targetNote: item.note,
-              fret: item.fret ?? pos.fret,
-              finger: item.finger ?? pos.finger,
-              x: w + 30,
-              hit: false,
-              missed: false
-            });
+            if (item.type === 'chord' || item.chord) {
+              const chordInfo = getChordData(item.chord);
+              notes.push({
+                type: 'chord',
+                chord: item.chord,
+                shapes: chordInfo.shapes,
+                validNotes: chordInfo.validNotes,
+                x: w + 40,
+                hit: false,
+                missed: false
+              });
+            } else {
+              const pos = getNotePosition(item.note);
+              notes.push({
+                type: 'note',
+                stringIndex: item.stringIndex ?? pos.stringIndex,
+                targetNote: item.note,
+                fret: item.fret ?? pos.fret,
+                finger: item.finger ?? pos.finger,
+                x: w + 30,
+                hit: false,
+                missed: false
+              });
+            }
             chartIndex++;
           }
         } else if (!loadedCoverChart) {
@@ -753,24 +980,22 @@
         }
       }
 
-      // Velocidade horizontal (da direita para a esquerda)
       let speed = -3.4;
       if (gameMode === 'challenge') speed = -(4.2 + Math.min(4.0, combo * 0.08));
-      if (gameMode === 'creative') speed = 3.2; // No modo criativo desliza para a direita como histórico
+      if (gameMode === 'creative') speed = 3.2;
       if (waitingForPlayer) speed = 0;
 
       for (let i = notes.length - 1; i >= 0; i--) {
         const n = notes[i];
         n.x += speed;
-        const y = boardTop + stringSpacing * (n.stringIndex + 1);
 
         if (!n.isRecordingVisual) {
-          const tolerance = gameMode === 'learn' ? 52 : 44;
+          const tolerance = gameMode === 'learn' ? 54 : 46;
           if (!n.hit && !n.missed && Math.abs(n.x - hitX) < tolerance) {
-            currentFretDisplay = String(n.fret ?? 0);
-            if (currentDetectedNote === n.targetNote) {
+            currentFretDisplay = n.type === 'chord' ? n.chord : String(n.fret ?? 0);
+            if (checkHit(n)) {
               n.hit = true;
-              score += 100 + combo * 10;
+              score += (n.type === 'chord' ? 200 : 100) + combo * 10;
               combo++;
               scoreEl.textContent = score;
               comboEl.textContent = combo;
@@ -785,27 +1010,59 @@
         }
 
         if (!n.hit) {
-          const badgeColor = n.missed ? '#52525b' : (FINGER_COLORS[n.finger ?? 0] || '#22c55e');
+          if (n.type === 'chord') {
+            // Desenha bloco vertical do acorde com nome no topo e dedos nas cordas
+            ctx.fillStyle = n.missed ? 'rgba(82,82,91,0.35)' : 'rgba(56, 189, 248, 0.22)';
+            ctx.strokeStyle = n.missed ? '#71717a' : '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(n.x - 22, boardTop + 6, 44, boardHeight - 12, 10);
+            ctx.fill();
+            ctx.stroke();
 
-          // Pílula colorida da nota na corda (estilo Yousician)
-          ctx.fillStyle = badgeColor;
-          ctx.beginPath();
-          ctx.roundRect(n.x - 18, y - 13, 36, 26, 8);
-          ctx.fill();
+            // Nome do acorde acima do braço
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(n.chord, n.x, boardTop - 6);
 
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+            // Bolinhas coloridas de cada dedo nas cordas do acorde
+            for (const sh of n.shapes) {
+              const sy = boardTop + stringSpacing * (sh.str + 1);
+              ctx.fillStyle = n.missed ? '#52525b' : (FINGER_COLORS[sh.finger] || '#22c55e');
+              ctx.beginPath();
+              ctx.arc(n.x, sy, 10, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#fff';
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
 
-          // Número da casa ou nome da nota dentro da pílula
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 12px sans-serif';
-          ctx.textAlign = 'center';
-          const labelText = n.fret > 0 ? `${n.fret}` : n.targetNote;
-          ctx.fillText(labelText, n.x, y + 4);
+              ctx.fillStyle = '#fff';
+              ctx.font = 'bold 10px sans-serif';
+              ctx.fillText(String(sh.fret), n.x, sy + 3.5);
+            }
+          } else {
+            const y = boardTop + stringSpacing * (n.stringIndex + 1);
+            const badgeColor = n.missed ? '#52525b' : (FINGER_COLORS[n.finger ?? 0] || '#22c55e');
+
+            ctx.fillStyle = badgeColor;
+            ctx.beginPath();
+            ctx.roundRect(n.x - 18, y - 13, 36, 26, 8);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.textAlign = 'center';
+            const labelText = n.fret > 0 ? `${n.fret}` : n.targetNote;
+            ctx.fillText(labelText, n.x, y + 4);
+          }
         }
 
-        if (n.x < -40 || n.x > w + 50 || n.hit) {
+        if (n.x < -50 || n.x > w + 60 || n.hit) {
           notes.splice(i, 1);
         }
       }
@@ -814,7 +1071,7 @@
         ctx.fillStyle = '#fde047';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('⏸️ Toque a nota na linha para avançar', w / 2, boardTop - 8);
+        ctx.fillText('⏸️ Toque a nota ou acorde na linha para avançar', w / 2, boardTop - 24);
       }
 
       requestAnimationFrame(gameLoop);
@@ -839,7 +1096,7 @@
         creative: 'CRIATIVO (REC)'
       };
       modeLabel.textContent = names[gameMode];
-      exportCoverBtn.style.display = gameMode === 'creative' ? 'inline-block' : 'none';
+      exportCoverBtn.style.display = (gameMode === 'creative' || loadedCoverChart) ? 'inline-block' : 'none';
 
       menuOverlay.style.display = 'none';
       sessionStartTime = performance.now();
@@ -854,7 +1111,6 @@
       requestAnimationFrame(gameLoop);
     }
 
-    // Botões da barra superior
     exitBtn.addEventListener('click', () => {
       isRunning = false;
       if (bgAudio.src) bgAudio.pause();
@@ -871,7 +1127,6 @@
       if (audioCtx) startSession();
     });
 
-    // Botão Play / Pause no canto inferior esquerdo
     playPauseBtn.addEventListener('click', () => {
       if (!isRunning) return;
       isPaused = !isPaused;
@@ -884,24 +1139,25 @@
     });
 
     exportCoverBtn.addEventListener('click', () => {
-      if (recordedCover.length === 0) {
-        alert('Toque algumas notas no Modo Criativo antes de salvar!');
+      const dataToSave = gameMode === 'creative' ? recordedCover : loadedCoverChart;
+      if (!dataToSave || dataToSave.length === 0) {
+        alert('Toque algumas notas no Modo Criativo ou carregue uma cifra antes de salvar!');
         return;
       }
-      const title = prompt('Nome da música / versão cover:', loadedSongName || 'Meu Cover');
+      const title = prompt('Nome da música / cifra:', loadedSongName || 'Minha Cifra');
       if (!title) return;
 
       const payload = {
         title,
         createdAt: new Date().toISOString(),
-        notes: recordedCover
+        notes: dataToSave
       };
 
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${title.toLowerCase().replace(/\s+/g, '-')}-cover.json`;
+      a.download = `${title.toLowerCase().replace(/\s+/g, '-')}-cifra.json`;
       a.click();
     });
 
