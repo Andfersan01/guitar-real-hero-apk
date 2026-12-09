@@ -1,0 +1,9 @@
+{
+  "appId": "com.andy.guitarrealhero",
+  "appName": "Guitar Real Hero",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
