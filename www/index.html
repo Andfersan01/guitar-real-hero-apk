@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     body {
-      background: #0d0f14;
+      background: #2f65d8;
       color: #fff;
       font-family: system-ui, -apple-system, sans-serif;
       display: flex;
@@ -16,45 +16,130 @@
       width: 100vw;
       overflow: hidden;
     }
+
+    /* Barra superior azul escura estilo Yousician */
     header {
-      padding: 6px 16px;
-      background: #161a23;
+      background: #1d449b;
+      height: 54px;
+      padding: 0 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #262c3a;
-      height: 38px;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
-    .stats { display: flex; gap: 16px; font-size: 13px; font-weight: bold; align-items: center; }
-    .badge {
-      background: #232936;
-      padding: 3px 10px;
-      border-radius: 6px;
-      color: #00e5ff;
+    .top-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      opacity: 0.92;
+    }
+    .top-btn:active { transform: scale(0.94); opacity: 1; }
+    .top-btn svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.2; }
+
+    /* Indicador flutuante de nota/pontos no topo */
+    .hud-pill {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 36, 82, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 14px;
+      border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
+      display: flex;
+      gap: 14px;
+      z-index: 4;
+      backdrop-filter: blur(4px);
     }
-    .cable-badge {
-      background: #2b2118;
-      color: #ff9f0a;
-      border: 1px solid #ff9f0a55;
-    }
-    .cable-badge.active {
-      background: #133322;
-      color: #32d74b;
-      border-color: #32d74b88;
+
+    /* Área principal do braço horizontal */
+    .stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 20%, #4b83f2 0%, #2b60d1 100%);
     }
     #gameCanvas {
-      flex: 1;
       width: 100%;
+      height: 100%;
       display: block;
-      background: radial-gradient(circle at center, #181d29 0%, #0b0d12 100%);
     }
-    /* Menu otimizado para tela horizontal (2 colunas) */
+
+    /* Barra inferior transparente sobre o fundo azul */
+    .bottom-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .play-pause-btn {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-pause-btn svg { width: 28px; height: 28px; fill: #fff; }
+    .save-cover-float {
+      pointer-events: auto;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    /* Guia visual da mão com dedos coloridos no canto inferior direito */
+    .hand-guide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(16, 35, 78, 0.45);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+    .hand-legend {
+      display: flex;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: bold;
+      margin-top: 2px;
+      color: #e2e8f0;
+    }
+
+    /* Menu de Opções / Modos */
     #menuOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 12, 18, 0.97);
+      background: rgba(15, 29, 64, 0.96);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -65,10 +150,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
       max-width: 820px;
       width: 100%;
-      margin-inline: auto;
+      margin: 0 auto 12px auto;
     }
     .menu-grid {
       display: grid;
@@ -77,7 +161,6 @@
       max-width: 820px;
       width: 100%;
       margin: 0 auto;
-      align-items: stretch;
     }
     .col-left, .col-right {
       display: flex;
@@ -86,23 +169,24 @@
       justify-content: space-between;
     }
     .mode-btn {
-      background: #1b202c;
-      border: 2px solid #2c3446;
+      background: #1a336b;
+      border: 2px solid #2d52a3;
       color: #fff;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: 10px;
       text-align: left;
       cursor: pointer;
     }
     .mode-btn.selected {
-      border-color: #ff2a5f;
-      background: #261822;
+      border-color: #38bdf8;
+      background: #22448f;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
     .mode-btn strong { display: block; font-size: 14px; margin-bottom: 2px; }
-    .mode-btn span { font-size: 11px; color: #9aa4b5; display: block; }
+    .mode-btn span { font-size: 11px; color: #cbd5e1; display: block; }
     .tool-btn {
-      background: #232936;
-      border: 1px solid #353e52;
+      background: #1a336b;
+      border: 1px solid #3b66c4;
       color: #fff;
       padding: 10px 12px;
       border-radius: 8px;
@@ -113,12 +197,12 @@
       display: block;
     }
     .tool-btn.active {
-      background: #143624;
-      border-color: #32d74b;
-      color: #32d74b;
+      background: #0f5132;
+      border-color: #34d399;
+      color: #6ee7b7;
     }
     .primary-btn {
-      background: #ff2a5f;
+      background: #22c55e;
       color: #fff;
       border: none;
       padding: 12px 20px;
@@ -127,55 +211,81 @@
       border-radius: 10px;
       width: 100%;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
     }
-    #hudBar {
-      background: #12151d;
-      padding: 4px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #262c3a;
-      height: 36px;
-    }
-    .mini-btn {
-      background: #262d3d;
-      color: #fff;
-      border: none;
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    .mini-btn.export { background: #007aff; }
     input[type="file"] { display: none; }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="stats">
-      <span>PTS: <strong id="score">0</strong></span>
-      <span>COMBO: <strong id="combo">0</strong>x</span>
-      <span id="modeLabel" style="color:#ff2a5f;">APRENDIZADO</span>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <div class="badge cable-badge" id="inputModeBadge">🎙️ Mic</div>
-      <div class="badge" id="detectedNote">Nota: --</div>
-    </div>
+    <button class="top-btn" id="exitBtn">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span>SAIR</span>
+    </button>
+
+    <button class="top-btn" id="restartBtn">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>REINICIAR</span>
+    </button>
+
+    <button class="top-btn" id="optionsBtn">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>OPÇÕES</span>
+    </button>
   </header>
 
-  <canvas id="gameCanvas"></canvas>
-
-  <div id="hudBar">
-    <button class="mini-btn" id="backMenuBtn">☰ Modos</button>
-    <span id="songStatus" style="font-size:12px; color:#8b95a5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:320px;">Faixa livre</span>
-    <button class="mini-btn export" id="exportCoverBtn" style="display:none;">💾 Salvar Cover (.json)</button>
+  <div class="hud-pill">
+    <span id="modeLabel" style="color:#38bdf8;">APRENDIZADO</span>
+    <span>PTS: <strong id="score">0</strong></span>
+    <span>COMBO: <strong id="combo">0</strong>x</span>
+    <span id="inputBadge" style="color:#fbbf24;">🎙️ MIC</span>
+    <span id="detectedNote" style="color:#4ade80;">Nota: --</span>
   </div>
 
+  <div class="stage">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="bottom-controls">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="play-pause-btn" id="playPauseBtn" title="Pausar / Continuar">
+          <svg id="pauseIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg id="playIcon" viewBox="0 0 24 24" style="display:none;"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <button class="save-cover-float" id="exportCoverBtn" style="display:none;">💾 Salvar Cover (.json)</button>
+      </div>
+
+      <!-- Mão guia com dedos coloridos no canto inferior direito -->
+      <div class="hand-guide">
+        <svg width="46" height="54" viewBox="0 0 64 76">
+          <!-- Palma -->
+          <path d="M18 36 C16 48 20 62 32 64 C44 64 48 52 48 38 L48 34 L18 34 Z" fill="#f8fafc"/>
+          <!-- Polegar -->
+          <path d="M18 44 C10 40 8 32 12 29 C15 27 19 32 21 38 Z" fill="#e2e8f0"/>
+          <!-- Dedo 1: Indicador (Amarelo/Laranja) -->
+          <rect x="18" y="12" width="6.5" height="24" rx="3.2" fill="#f59e0b"/>
+          <!-- Dedo 2: Médio (Azul) -->
+          <rect x="26" y="6" width="6.5" height="30" rx="3.2" fill="#0ea5e9"/>
+          <!-- Dedo 3: Anelar (Roxo/Rosa) -->
+          <rect x="34" y="9" width="6.5" height="27" rx="3.2" fill="#d946ef"/>
+          <!-- Dedo 4: Mínimo (Vermelho/Coral) -->
+          <rect x="42" y="16" width="6" height="20" rx="3" fill="#f43f5e"/>
+        </svg>
+        <div class="hand-legend">
+          <span style="color:#f59e0b;">1</span>
+          <span style="color:#0ea5e9;">2</span>
+          <span style="color:#d946ef;">3</span>
+          <span style="color:#f43f5e;">4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu de Seleção de Modos e Configurações -->
   <div id="menuOverlay">
     <div class="menu-header">
       <h2>🎸 Guitar Real Hero</h2>
-      <span id="selectedFilesInfo" style="font-size:12px; color:#00e5ff;">Treino padrão ativo</span>
+      <span id="selectedFilesInfo" style="font-size:12px; color:#38bdf8;">Treino padrão ativo</span>
     </div>
 
     <div class="menu-grid">
@@ -202,7 +312,7 @@
         <label class="tool-btn" for="coverFileInput">📂 Carregar Cover (.json)</label>
         <input type="file" id="coverFileInput" accept=".json,application/json" />
 
-        <button class="primary-btn" id="startBtn">▶ Iniciar Sessão</button>
+        <button class="primary-btn" id="startBtn">▶ Tocar Agora</button>
       </div>
     </div>
   </div>
@@ -214,14 +324,18 @@
     const ctx = canvas.getContext('2d');
     const menuOverlay = document.getElementById('menuOverlay');
     const startBtn = document.getElementById('startBtn');
-    const backMenuBtn = document.getElementById('backMenuBtn');
+    const exitBtn = document.getElementById('exitBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const optionsBtn = document.getElementById('optionsBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playIcon = document.getElementById('playIcon');
     const exportCoverBtn = document.getElementById('exportCoverBtn');
     const cableToggleBtn = document.getElementById('cableToggleBtn');
-    const inputModeBadge = document.getElementById('inputModeBadge');
+    const inputBadge = document.getElementById('inputBadge');
     const audioFileInput = document.getElementById('audioFileInput');
     const coverFileInput = document.getElementById('coverFileInput');
     const selectedFilesInfo = document.getElementById('selectedFilesInfo');
-    const songStatus = document.getElementById('songStatus');
     const bgAudio = document.getElementById('bgAudio');
 
     const scoreEl = document.getElementById('score');
@@ -229,14 +343,24 @@
     const modeLabel = document.getElementById('modeLabel');
     const detectedNoteEl = document.getElementById('detectedNote');
 
+    // Ordem visual de tablatura (igual ao print: 1ª corda aguda no topo, 6ª grave embaixo)
     const STRINGS = [
-      { name: 'E2', label: '6ª E', color: '#ff3b30', freq: 82.41 },
-      { name: 'A2', label: '5ª A', color: '#ff9500', freq: 110.00 },
-      { name: 'D3', label: '4ª D', color: '#ffcc00', freq: 146.83 },
-      { name: 'G3', label: '3ª G', color: '#34c759', freq: 196.00 },
-      { name: 'B3', label: '2ª B', color: '#00c7be', freq: 246.94 },
-      { name: 'E4', label: '1ª e', color: '#af52de', freq: 329.63 }
+      { name: 'E4', label: 'e', wound: false, thickness: 2.0 },
+      { name: 'B3', label: 'B', wound: false, thickness: 2.4 },
+      { name: 'G3', label: 'G', wound: false, thickness: 2.8 },
+      { name: 'D3', label: 'D', wound: true,  thickness: 3.4 },
+      { name: 'A2', label: 'A', wound: true,  thickness: 4.0 },
+      { name: 'E2', label: 'E', wound: true,  thickness: 4.8 }
     ];
+
+    // Cores dos dedos (1=Laranja, 2=Azul, 3=Roxo, 4=Coral, 0=Verde solta)
+    const FINGER_COLORS = {
+      0: '#22c55e',
+      1: '#f59e0b',
+      2: '#0ea5e9',
+      3: '#d946ef',
+      4: '#f43f5e'
+    };
 
     const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
@@ -249,14 +373,23 @@
 
     let score = 0;
     let combo = 0;
+    let currentFretDisplay = '0';
     let notes = [];
     let recordedCover = [];
     let loadedCoverChart = null;
     let loadedSongName = '';
     let isRunning = false;
+    let isPaused = false;
     let sessionStartTime = 0;
     let lastSpawn = 0;
     let chartIndex = 0;
+
+    // Partículas decorativas no céu azul
+    const stars = Array.from({ length: 18 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.25,
+      r: Math.random() * 1.8 + 0.8
+    }));
 
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -270,8 +403,8 @@
       cableConnected = !cableConnected;
       cableToggleBtn.textContent = cableConnected ? '🔌 Cabo Conectado: ON' : '🔌 Conectar Cabo: OFF';
       cableToggleBtn.classList.toggle('active', cableConnected);
-      inputModeBadge.textContent = cableConnected ? '🔌 Cabo P10/USB' : '🎙️ Mic';
-      inputModeBadge.classList.toggle('active', cableConnected);
+      inputBadge.textContent = cableConnected ? '🔌 CABO' : '🎙️ MIC';
+      inputBadge.style.color = cableConnected ? '#4ade80' : '#fbbf24';
     });
 
     audioFileInput.addEventListener('change', (e) => {
@@ -280,7 +413,6 @@
       loadedSongName = file.name.replace(/\.[^/.]+$/, '');
       bgAudio.src = URL.createObjectURL(file);
       selectedFilesInfo.textContent = `🎵 ${loadedSongName}`;
-      songStatus.textContent = loadedSongName;
     });
 
     coverFileInput.addEventListener('change', (e) => {
@@ -363,16 +495,13 @@
       if (mediaStream) {
         mediaStream.getTracks().forEach(t => t.stop());
       }
-
-      const constraints = {
+      mediaStream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: !cableConnected,
           noiseSuppression: false,
           autoGainControl: false
         }
-      };
-
-      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+      });
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const source = audioCtx.createMediaStreamSource(mediaStream);
       analyser = audioCtx.createAnalyser();
@@ -380,21 +509,35 @@
       buffer = new Float32Array(analyser.fftSize);
       source.connect(analyser);
 
-      // Tenta travar orientação via API web também caso rode no navegador
       if (screen.orientation && screen.orientation.lock) {
         screen.orientation.lock('landscape').catch(() => {});
       }
     }
 
-    function mapNoteToStringIndex(noteName) {
-      const exact = STRINGS.findIndex(s => s.name === noteName);
-      if (exact !== -1) return exact;
-      if (noteName.startsWith('E2') || noteName.startsWith('F2') || noteName.startsWith('G2')) return 0;
-      if (noteName.startsWith('A2') || noteName.startsWith('B2') || noteName.startsWith('C3')) return 1;
-      if (noteName.startsWith('D3') || noteName.startsWith('E3') || noteName.startsWith('F3')) return 2;
-      if (noteName.startsWith('G3') || noteName.startsWith('A3')) return 3;
-      if (noteName.startsWith('B3') || noteName.startsWith('C4') || noteName.startsWith('D4')) return 4;
-      return 5;
+    // Calcula corda, casa (fret) e dedo sugerido para qualquer nota
+    function getNotePosition(noteName) {
+      const openNotes = [
+        { str: 0, midi: 64 }, // E4
+        { str: 1, midi: 59 }, // B3
+        { str: 2, midi: 55 }, // G3
+        { str: 3, midi: 50 }, // D3
+        { str: 4, midi: 45 }, // A2
+        { str: 5, midi: 40 }  // E2
+      ];
+      const match = noteName.match(/^([A-G]#?)(\d)$/);
+      if (!match) return { stringIndex: 5, fret: 0, finger: 0 };
+      const semitone = NOTE_NAMES.indexOf(match[1]);
+      const octave = parseInt(match[2], 10);
+      const midi = (octave + 1) * 12 + semitone;
+
+      for (let s of openNotes) {
+        const fret = midi - s.midi;
+        if (fret >= 0 && fret <= 4) {
+          return { stringIndex: s.str, fret, finger: fret };
+        }
+      }
+      const fret6 = Math.max(0, midi - 40);
+      return { stringIndex: 5, fret: fret6, finger: Math.min(4, Math.max(1, fret6 % 4 || 4)) };
     }
 
     function updatePitch(elapsedSec) {
@@ -404,25 +547,30 @@
         const note = freqToNote(freq);
         if (note) {
           currentDetectedNote = note;
-          detectedNoteEl.textContent = `${note} (${Math.round(freq)}Hz)`;
+          detectedNoteEl.textContent = `Nota: ${note}`;
 
           if (gameMode === 'creative') {
             const now = performance.now();
             if (note !== lastRecordedNote || now - lastRecordTime > 450) {
-              const strIdx = mapNoteToStringIndex(note);
+              const pos = getNotePosition(note);
               recordedCover.push({
                 time: Number(elapsedSec.toFixed(2)),
                 note: note,
-                stringIndex: strIdx
+                stringIndex: pos.stringIndex,
+                fret: pos.fret,
+                finger: pos.finger
               });
               notes.push({
-                stringIndex: strIdx,
+                stringIndex: pos.stringIndex,
                 targetNote: note,
-                y: canvas.height - 58,
+                fret: pos.fret,
+                finger: pos.finger,
+                x: 110,
                 hit: false,
                 missed: false,
                 isRecordingVisual: true
               });
+              currentFretDisplay = String(pos.fret);
               lastRecordedNote = note;
               lastRecordTime = now;
               score = recordedCover.length;
@@ -441,65 +589,136 @@
       notes.push({
         stringIndex,
         targetNote: STRINGS[stringIndex].name,
-        y: -25,
+        fret: 0,
+        finger: 0,
+        x: canvas.width + 30,
         hit: false,
         missed: false
       });
     }
 
+    function drawFretboard(w, h, boardTop, boardHeight, hitX) {
+      // Estrelinhas no topo azul
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      for (const s of stars) {
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Fundo escuro do braço do instrumento (horizontal de ponta a ponta)
+      ctx.fillStyle = '#333333';
+      ctx.fillRect(0, boardTop, w, boardHeight);
+
+      // Bordas superior e inferior do braço
+      ctx.fillStyle = '#222222';
+      ctx.fillRect(0, boardTop, w, 4);
+      ctx.fillRect(0, boardTop + boardHeight - 4, w, 4);
+
+      // Linha vertical de acerto na esquerda (pestana / zona de toque)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.fillRect(hitX - 24, boardTop, 48, boardHeight);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(hitX, boardTop);
+      ctx.lineTo(hitX, boardTop + boardHeight);
+      ctx.stroke();
+
+      // Desenha as 6 cordas horizontais (3 prateadas lisas em cima + 3 douradas texturizadas embaixo)
+      const stringSpacing = boardHeight / 7;
+      for (let i = 0; i < 6; i++) {
+        const y = boardTop + stringSpacing * (i + 1);
+        const str = STRINGS[i];
+
+        if (!str.wound) {
+          // Cordas agudas prateadas/brancas lisas
+          ctx.strokeStyle = '#e5e7eb';
+          ctx.lineWidth = str.thickness;
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        } else {
+          // Cordas graves douradas/bronze com textura enrolada
+          ctx.strokeStyle = '#926c29';
+          ctx.lineWidth = str.thickness + 1;
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = str.thickness;
+          ctx.setLineDash([3, 2]);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Alvo na zona de acerto
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(hitX, y, 13, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Letra da corda na ponta esquerda
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(str.label, 24, y + 4);
+      }
+
+      // Pílula cinza com o número da casa na base do braço (igual ao "0" do print)
+      const pillW = 76;
+      const pillH = 22;
+      const pillX = w / 2 - pillW / 2;
+      const pillY = boardTop + boardHeight - pillH / 2 - 4;
+
+      ctx.fillStyle = '#737373';
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 11);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(currentFretDisplay, pillX + 12, pillY + 15);
+    }
+
     function gameLoop(timestamp) {
       if (!isRunning) return;
+      if (isPaused) {
+        requestAnimationFrame(gameLoop);
+        return;
+      }
 
       const elapsedSec = bgAudio.src ? bgAudio.currentTime : (timestamp - sessionStartTime) / 1000;
       updatePitch(elapsedSec);
 
       const w = canvas.width;
       const h = canvas.height;
-      // Centraliza a pista horizontalmente para proporção panorâmica
-      const trackWidth = Math.min(w * 0.78, 720);
-      const trackLeft = (w - trackWidth) / 2;
-      const laneWidth = trackWidth / 6;
-      const hitLineY = h - 58;
+      const boardTop = h * 0.14;
+      const boardHeight = h * 0.62;
+      const stringSpacing = boardHeight / 7;
+      const hitX = 110;
 
       ctx.clearRect(0, 0, w, h);
+      drawFretboard(w, h, boardTop, boardHeight, hitX);
 
-      // Fundo sutil da escala do braço
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
-      ctx.fillRect(trackLeft, 0, trackWidth, h);
-
-      // Desenha as 6 cordas
-      for (let i = 0; i < 6; i++) {
-        const x = trackLeft + i * laneWidth + laneWidth / 2;
-        ctx.strokeStyle = '#2a3142';
-        ctx.lineWidth = 2 + (5 - i) * 0.45;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-
-        ctx.strokeStyle = STRINGS[i].color;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(x, hitLineY, 18, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = '#9aa4b5';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(STRINGS[i].label, x, hitLineY + 36);
-      }
-
-      // Linha de acerto
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(trackLeft, hitLineY);
-      ctx.lineTo(trackLeft + trackWidth, hitLineY);
-      ctx.stroke();
-
+      // Verifica se o Modo Aprendizado deve pausar esperando a nota certa
       let waitingForPlayer = false;
       if (gameMode === 'learn') {
-        waitingForPlayer = notes.some(n => !n.hit && n.y >= hitLineY - 5);
+        const nextNote = notes.find(n => !n.hit && n.x <= hitX + 8);
+        if (nextNote) {
+          waitingForPlayer = true;
+          currentFretDisplay = String(nextNote.fret ?? 0);
+        }
         if (waitingForPlayer && bgAudio.src && !bgAudio.paused) {
           bgAudio.pause();
         } else if (!waitingForPlayer && bgAudio.src && bgAudio.paused && !bgAudio.ended) {
@@ -507,22 +726,26 @@
         }
       }
 
+      // Gera notas vindo da direita para a esquerda
       if (gameMode !== 'creative' && !waitingForPlayer) {
         if (loadedCoverChart && chartIndex < loadedCoverChart.length) {
-          const leadTime = 2.0;
+          const leadTime = 2.6;
           while (chartIndex < loadedCoverChart.length && loadedCoverChart[chartIndex].time - leadTime <= elapsedSec) {
             const item = loadedCoverChart[chartIndex];
+            const pos = getNotePosition(item.note);
             notes.push({
-              stringIndex: item.stringIndex ?? mapNoteToStringIndex(item.note),
+              stringIndex: item.stringIndex ?? pos.stringIndex,
               targetNote: item.note,
-              y: -25,
+              fret: item.fret ?? pos.fret,
+              finger: item.finger ?? pos.finger,
+              x: w + 30,
               hit: false,
               missed: false
             });
             chartIndex++;
           }
         } else if (!loadedCoverChart) {
-          const interval = gameMode === 'challenge' ? Math.max(700, 1500 - combo * 25) : 1700;
+          const interval = gameMode === 'challenge' ? Math.max(750, 1600 - combo * 25) : 1800;
           if (timestamp - lastSpawn > interval) {
             spawnRandomNote();
             lastSpawn = timestamp;
@@ -530,21 +753,21 @@
         }
       }
 
-      // Velocidade calibrada para altura da tela horizontal
-      let speed = 2.0;
-      if (gameMode === 'challenge') speed = 2.6 + Math.min(2.8, combo * 0.06);
-      if (gameMode === 'creative') speed = -2.4;
+      // Velocidade horizontal (da direita para a esquerda)
+      let speed = -3.4;
+      if (gameMode === 'challenge') speed = -(4.2 + Math.min(4.0, combo * 0.08));
+      if (gameMode === 'creative') speed = 3.2; // No modo criativo desliza para a direita como histórico
       if (waitingForPlayer) speed = 0;
 
       for (let i = notes.length - 1; i >= 0; i--) {
         const n = notes[i];
-        n.y += speed;
-        const x = trackLeft + n.stringIndex * laneWidth + laneWidth / 2;
-        const strInfo = STRINGS[n.stringIndex];
+        n.x += speed;
+        const y = boardTop + stringSpacing * (n.stringIndex + 1);
 
         if (!n.isRecordingVisual) {
-          const tolerance = gameMode === 'learn' ? 48 : 38;
-          if (!n.hit && !n.missed && Math.abs(n.y - hitLineY) < tolerance) {
+          const tolerance = gameMode === 'learn' ? 52 : 44;
+          if (!n.hit && !n.missed && Math.abs(n.x - hitX) < tolerance) {
+            currentFretDisplay = String(n.fret ?? 0);
             if (currentDetectedNote === n.targetNote) {
               n.hit = true;
               score += 100 + combo * 10;
@@ -554,7 +777,7 @@
             }
           }
 
-          if (gameMode === 'challenge' && !n.hit && !n.missed && n.y > hitLineY + 42) {
+          if (gameMode === 'challenge' && !n.hit && !n.missed && n.x < hitX - 48) {
             n.missed = true;
             combo = 0;
             comboEl.textContent = combo;
@@ -562,31 +785,103 @@
         }
 
         if (!n.hit) {
-          ctx.fillStyle = n.missed ? '#444' : strInfo.color;
+          const badgeColor = n.missed ? '#52525b' : (FINGER_COLORS[n.finger ?? 0] || '#22c55e');
+
+          // Pílula colorida da nota na corda (estilo Yousician)
+          ctx.fillStyle = badgeColor;
           ctx.beginPath();
-          ctx.arc(x, n.y, 16, 0, Math.PI * 2);
+          ctx.roundRect(n.x - 18, y - 13, 36, 26, 8);
           ctx.fill();
 
-          ctx.fillStyle = '#000';
-          ctx.font = 'bold 11px sans-serif';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Número da casa ou nome da nota dentro da pílula
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 12px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(n.targetNote, x, n.y + 4);
+          const labelText = n.fret > 0 ? `${n.fret}` : n.targetNote;
+          ctx.fillText(labelText, n.x, y + 4);
         }
 
-        if (n.y > h + 30 || n.y < -40 || n.hit) {
+        if (n.x < -40 || n.x > w + 50 || n.hit) {
           notes.splice(i, 1);
         }
       }
 
       if (waitingForPlayer) {
-        ctx.fillStyle = '#ffcc00';
-        ctx.font = 'bold 14px sans-serif';
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('⏸️ Toque a nota destacada para continuar', w / 2, hitLineY - 36);
+        ctx.fillText('⏸️ Toque a nota na linha para avançar', w / 2, boardTop - 8);
       }
 
       requestAnimationFrame(gameLoop);
     }
+
+    function startSession() {
+      notes = [];
+      score = 0;
+      combo = 0;
+      chartIndex = 0;
+      recordedCover = [];
+      currentFretDisplay = '0';
+      isPaused = false;
+      pauseIcon.style.display = 'block';
+      playIcon.style.display = 'none';
+      scoreEl.textContent = '0';
+      comboEl.textContent = '0';
+
+      const names = {
+        learn: 'APRENDIZADO',
+        challenge: 'DESAFIO',
+        creative: 'CRIATIVO (REC)'
+      };
+      modeLabel.textContent = names[gameMode];
+      exportCoverBtn.style.display = gameMode === 'creative' ? 'inline-block' : 'none';
+
+      menuOverlay.style.display = 'none';
+      sessionStartTime = performance.now();
+      lastSpawn = sessionStartTime;
+
+      if (bgAudio.src) {
+        bgAudio.currentTime = 0;
+        bgAudio.play().catch(() => {});
+      }
+
+      isRunning = true;
+      requestAnimationFrame(gameLoop);
+    }
+
+    // Botões da barra superior
+    exitBtn.addEventListener('click', () => {
+      isRunning = false;
+      if (bgAudio.src) bgAudio.pause();
+      menuOverlay.style.display = 'flex';
+    });
+
+    optionsBtn.addEventListener('click', () => {
+      isRunning = false;
+      if (bgAudio.src) bgAudio.pause();
+      menuOverlay.style.display = 'flex';
+    });
+
+    restartBtn.addEventListener('click', () => {
+      if (audioCtx) startSession();
+    });
+
+    // Botão Play / Pause no canto inferior esquerdo
+    playPauseBtn.addEventListener('click', () => {
+      if (!isRunning) return;
+      isPaused = !isPaused;
+      pauseIcon.style.display = isPaused ? 'none' : 'block';
+      playIcon.style.display = isPaused ? 'block' : 'none';
+      if (bgAudio.src) {
+        if (isPaused) bgAudio.pause();
+        else bgAudio.play().catch(() => {});
+      }
+    });
 
     exportCoverBtn.addEventListener('click', () => {
       if (recordedCover.length === 0) {
@@ -610,42 +905,10 @@
       a.click();
     });
 
-    backMenuBtn.addEventListener('click', () => {
-      isRunning = false;
-      if (bgAudio.src) bgAudio.pause();
-      menuOverlay.style.display = 'flex';
-    });
-
     startBtn.addEventListener('click', async () => {
       try {
         await initAudio();
-        notes = [];
-        score = 0;
-        combo = 0;
-        chartIndex = 0;
-        recordedCover = [];
-        scoreEl.textContent = '0';
-        comboEl.textContent = '0';
-
-        const names = {
-          learn: 'APRENDIZADO',
-          challenge: 'DESAFIO',
-          creative: 'CRIATIVO (REC)'
-        };
-        modeLabel.textContent = names[gameMode];
-        exportCoverBtn.style.display = gameMode === 'creative' ? 'inline-block' : 'none';
-
-        menuOverlay.style.display = 'none';
-        sessionStartTime = performance.now();
-        lastSpawn = sessionStartTime;
-
-        if (bgAudio.src) {
-          bgAudio.currentTime = 0;
-          bgAudio.play().catch(() => {});
-        }
-
-        isRunning = true;
-        requestAnimationFrame(gameLoop);
+        startSession();
       } catch (err) {
         alert('Erro ao acessar entrada de áudio: ' + err.message);
       }
