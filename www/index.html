@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Guitar & Harmonica Real Hero</title>
+  <title>Real Music Studio Hero</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     body {
@@ -19,7 +19,7 @@
 
     header {
       background: #1d449b;
-      height: 50px;
+      height: 48px;
       padding: 0 24px;
       display: flex;
       justify-content: space-between;
@@ -44,14 +44,14 @@
       opacity: 0.92;
     }
     .top-btn:active { transform: scale(0.94); opacity: 1; }
-    .top-btn svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2.2; }
+    .top-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.2; }
 
     .hud-pill {
       position: absolute;
-      top: 54px;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(18, 36, 82, 0.9);
+      background: rgba(18, 36, 82, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 4px 14px;
       border-radius: 20px;
@@ -123,7 +123,6 @@
       cursor: pointer;
     }
 
-    /* Guia visual direito (Mão para Violão ou Legenda Soprar/Aspirar para Gaita) */
     .hand-guide {
       display: flex;
       flex-direction: column;
@@ -147,59 +146,55 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 22px;
+      padding: 10px 18px;
       z-index: 20;
     }
-    .menu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 880px;
+    .instrument-grid-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      max-width: 920px;
       width: 100%;
       margin: 0 auto 8px auto;
-      gap: 10px;
-    }
-    .instrument-switch {
-      display: flex;
-      background: #0f1d40;
-      border: 1px solid #3b66c4;
-      border-radius: 10px;
-      padding: 3px;
-      gap: 4px;
     }
     .inst-btn {
-      background: transparent;
-      border: none;
+      background: #142857;
+      border: 1px solid #3b66c4;
       color: #cbd5e1;
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 12px;
+      padding: 6px 6px;
+      border-radius: 8px;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
     }
     .inst-btn.selected {
       background: #38bdf8;
+      border-color: #7dd3fc;
       color: #0f172a;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
     }
+
     .menu-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 14px;
-      max-width: 880px;
+      gap: 12px;
+      max-width: 920px;
       width: 100%;
       margin: 0 auto;
     }
     .col-left, .col-right {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       justify-content: space-between;
     }
     .mode-btn {
       background: #1a336b;
       border: 2px solid #2d52a3;
       color: #fff;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 10px;
       text-align: left;
       cursor: pointer;
@@ -207,17 +202,16 @@
     .mode-btn.selected {
       border-color: #38bdf8;
       background: #22448f;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
-    .mode-btn strong { display: block; font-size: 13px; margin-bottom: 1px; }
-    .mode-btn span { font-size: 11px; color: #cbd5e1; display: block; }
-    .tool-row { display: flex; gap: 7px; }
+    .mode-btn strong { display: block; font-size: 12.5px; margin-bottom: 1px; }
+    .mode-btn span { font-size: 10px; color: #cbd5e1; display: block; }
+    .tool-row { display: flex; gap: 6px; }
     .tool-btn {
       flex: 1;
       background: #1a336b;
       border: 1px solid #3b66c4;
       color: #fff;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: bold;
@@ -241,7 +235,7 @@
       background: #22c55e;
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 18px;
       font-size: 14px;
       font-weight: bold;
       border-radius: 10px;
@@ -342,9 +336,9 @@
         <button class="save-cover-float" id="exportCoverBtn" style="display:none;">💾 Salvar Cover / Cifra (.json)</button>
       </div>
 
-      <!-- Guia da Mão (Violão) -->
+      <!-- Guia da Mão (Cordas) -->
       <div class="hand-guide" id="guitarHandGuide">
-        <svg width="42" height="50" viewBox="0 0 64 76">
+        <svg width="38" height="46" viewBox="0 0 64 76">
           <path d="M18 36 C16 48 20 62 32 64 C44 64 48 52 48 38 L48 34 L18 34 Z" fill="#f8fafc"/>
           <path d="M18 44 C10 40 8 32 12 29 C15 27 19 32 21 38 Z" fill="#e2e8f0"/>
           <rect x="18" y="12" width="6.5" height="24" rx="3.2" fill="#f59e0b"/>
@@ -360,29 +354,34 @@
         </div>
       </div>
 
-      <!-- Guia Soprar / Aspirar (Gaita de Boca) -->
-      <div class="hand-guide" id="harmonicaGuide" style="display:none; gap:4px;">
-        <span style="font-size:11px; font-weight:bold; color:#38bdf8;">↑ SOPRAR (Blow)</span>
-        <span style="font-size:11px; font-weight:bold; color:#f97316;">↓ ASPIRAR (Draw)</span>
+      <!-- Guia dinâmico para sopro, teclas e voz -->
+      <div class="hand-guide" id="altInstrumentGuide" style="display:none; gap:3px; text-align:center;">
+        <span id="altGuideLine1" style="font-size:11px; font-weight:bold; color:#38bdf8;">↑ SOPRAR</span>
+        <span id="altGuideLine2" style="font-size:11px; font-weight:bold; color:#f97316;">↓ ASPIRAR</span>
       </div>
     </div>
   </div>
 
-  <!-- Menu Principal -->
+  <!-- Menu Principal com 10 Instrumentos -->
   <div class="overlay-screen" id="menuOverlay">
-    <div class="menu-header">
-      <div class="instrument-switch">
-        <button class="inst-btn selected" data-inst="guitar">🎸 Violão / Guitarra</button>
-        <button class="inst-btn" data-inst="harmonica">🎵 Gaita de Boca</button>
-      </div>
-      <span id="selectedFilesInfo" style="font-size:12px; color:#38bdf8;">Treino padrão ativo</span>
+    <div class="instrument-grid-bar">
+      <button class="inst-btn selected" data-inst="guitar">🎸 Violão</button>
+      <button class="inst-btn" data-inst="electric">⚡ Guitarra</button>
+      <button class="inst-btn" data-inst="bass">🎸 Baixo</button>
+      <button class="inst-btn" data-inst="ukulele">🏝️ Ukulele</button>
+      <button class="inst-btn" data-inst="banjo">🪕 Banjo</button>
+      <button class="inst-btn" data-inst="mandolin">🎻 Bandolim</button>
+      <button class="inst-btn" data-inst="violin">🎻 Violino</button>
+      <button class="inst-btn" data-inst="piano">🎹 Piano</button>
+      <button class="inst-btn" data-inst="harmonica">🎵 Gaita</button>
+      <button class="inst-btn" data-inst="vocals">🎤 Canto</button>
     </div>
 
     <div class="menu-grid">
       <div class="col-left">
         <div class="mode-btn selected" data-mode="learn">
           <strong>🎓 Modo Aprendizado</strong>
-          <span>A pista pausa na linha até você tocar a nota/furo certo.</span>
+          <span>A pista pausa na linha até você tocar/cantar a nota certa.</span>
         </div>
         <div class="mode-btn" data-mode="challenge">
           <strong>🔥 Modo Desafio</strong>
@@ -395,6 +394,8 @@
       </div>
 
       <div class="col-right">
+        <span id="selectedFilesInfo" style="font-size:11px; color:#38bdf8; text-align:center;">Treino padrão ativo</span>
+
         <button class="tool-btn chord-highlight" id="openChordsModalBtn">🎼 Colocar Cifras da Música</button>
 
         <div class="tool-row">
@@ -420,7 +421,7 @@
       </div>
 
       <p style="font-size:12px; color:#cbd5e1;">
-        Cole a cifra inteira com letra ou digite os acordes (ex: <strong>C G Am F</strong>). No modo Gaita de Boca, os acordes são convertidos automaticamente para os furos correspondentes!
+        Cole a cifra inteira com letra ou digite os acordes (ex: <strong>C G Am F</strong>). O jogo adapta automaticamente para qualquer um dos 10 instrumentos selecionados!
       </p>
 
       <textarea id="chordsTextarea" placeholder="Exemplo:&#10;C  G  Am  F&#10;ou cole a cifra inteira com letra..."></textarea>
@@ -458,7 +459,9 @@
     const inputBadge = document.getElementById('inputBadge');
     const instBadge = document.getElementById('instBadge');
     const guitarHandGuide = document.getElementById('guitarHandGuide');
-    const harmonicaGuide = document.getElementById('harmonicaGuide');
+    const altInstrumentGuide = document.getElementById('altInstrumentGuide');
+    const altGuideLine1 = document.getElementById('altGuideLine1');
+    const altGuideLine2 = document.getElementById('altGuideLine2');
     const audioFileInput = document.getElementById('audioFileInput');
     const coverFileInput = document.getElementById('coverFileInput');
     const selectedFilesInfo = document.getElementById('selectedFilesInfo');
@@ -477,17 +480,73 @@
     const modeLabel = document.getElementById('modeLabel');
     const detectedNoteEl = document.getElementById('detectedNote');
 
-    // Violão / Guitarra (6 cordas)
-    const STRINGS = [
-      { name: 'E4', label: 'e', freq: 329.63, wound: false, thickness: 2.0 },
-      { name: 'B3', label: 'B', freq: 246.94, wound: false, thickness: 2.4 },
-      { name: 'G3', label: 'G', freq: 196.00, wound: false, thickness: 2.8 },
-      { name: 'D3', label: 'D', freq: 146.83, wound: true,  thickness: 3.4 },
-      { name: 'A2', label: 'A', freq: 110.00, wound: true,  thickness: 4.0 },
-      { name: 'E2', label: 'E', freq: 82.41,  wound: true,  thickness: 4.8 }
+    // Definição das cordas e afinações reais de cada instrumento
+    const STRING_INSTRUMENTS = {
+      guitar: [
+        { name: 'E4', label: 'e', midi: 64, wound: false, thickness: 2.0 },
+        { name: 'B3', label: 'B', midi: 59, wound: false, thickness: 2.4 },
+        { name: 'G3', label: 'G', midi: 55, wound: false, thickness: 2.8 },
+        { name: 'D3', label: 'D', midi: 50, wound: true,  thickness: 3.4 },
+        { name: 'A2', label: 'A', midi: 45, wound: true,  thickness: 4.0 },
+        { name: 'E2', label: 'E', midi: 40, wound: true,  thickness: 4.8 }
+      ],
+      electric: [
+        { name: 'E4', label: 'e', midi: 64, wound: false, thickness: 1.8 },
+        { name: 'B3', label: 'B', midi: 59, wound: false, thickness: 2.2 },
+        { name: 'G3', label: 'G', midi: 55, wound: false, thickness: 2.6 },
+        { name: 'D3', label: 'D', midi: 50, wound: true,  thickness: 3.2 },
+        { name: 'A2', label: 'A', midi: 45, wound: true,  thickness: 3.8 },
+        { name: 'E2', label: 'E', midi: 40, wound: true,  thickness: 4.5 }
+      ],
+      bass: [
+        { name: 'G2', label: 'G', midi: 43, wound: true, thickness: 3.6 },
+        { name: 'D2', label: 'D', midi: 38, wound: true, thickness: 4.4 },
+        { name: 'A1', label: 'A', midi: 33, wound: true, thickness: 5.2 },
+        { name: 'E1', label: 'E', midi: 28, wound: true, thickness: 6.0 }
+      ],
+      ukulele: [
+        { name: 'A4', label: 'A', midi: 69, wound: false, thickness: 2.2 },
+        { name: 'E4', label: 'E', midi: 64, wound: false, thickness: 2.5 },
+        { name: 'C4', label: 'C', midi: 60, wound: false, thickness: 2.8 },
+        { name: 'G4', label: 'g', midi: 67, wound: false, thickness: 2.2 }
+      ],
+      banjo: [
+        { name: 'D4', label: 'D', midi: 62, wound: false, thickness: 2.0 },
+        { name: 'B3', label: 'B', midi: 59, wound: false, thickness: 2.3 },
+        { name: 'G3', label: 'G', midi: 55, wound: false, thickness: 2.6 },
+        { name: 'D3', label: 'D', midi: 50, wound: true,  thickness: 3.2 },
+        { name: 'G4', label: 'g', midi: 67, wound: false, thickness: 1.9 }
+      ],
+      mandolin: [
+        { name: 'E5', label: 'E', midi: 76, wound: false, thickness: 2.0 },
+        { name: 'A4', label: 'A', midi: 69, wound: false, thickness: 2.5 },
+        { name: 'D4', label: 'D', midi: 62, wound: true,  thickness: 3.0 },
+        { name: 'G3', label: 'G', midi: 55, wound: true,  thickness: 3.6 }
+      ],
+      violin: [
+        { name: 'E5', label: 'E', midi: 76, wound: false, thickness: 1.9 },
+        { name: 'A4', label: 'A', midi: 69, wound: false, thickness: 2.3 },
+        { name: 'D4', label: 'D', midi: 62, wound: true,  thickness: 2.8 },
+        { name: 'G3', label: 'G', midi: 55, wound: true,  thickness: 3.3 }
+      ]
+    };
+
+    const PIANO_KEYS = [
+      { note: 'C5', label: 'C5', black: false },
+      { note: 'B4', label: 'B4', black: false },
+      { note: 'A#4', label: 'A#', black: true },
+      { note: 'A4', label: 'A4', black: false },
+      { note: 'G#4', label: 'G#', black: true },
+      { note: 'G4', label: 'G4', black: false },
+      { note: 'F#4', label: 'F#', black: true },
+      { note: 'F4', label: 'F4', black: false },
+      { note: 'E4', label: 'E4', black: false },
+      { note: 'D#4', label: 'D#', black: true },
+      { note: 'D4', label: 'D4', black: false },
+      { note: 'C#4', label: 'C#', black: true },
+      { note: 'C4', label: 'C4', black: false }
     ];
 
-    // Gaita de Boca Diatônica 10 furos em Dó (C) — furos 1 a 10
     const HARMONICA_HOLES = [
       { hole: 1,  blow: 'C4', draw: 'D4' },
       { hole: 2,  blow: 'E4', draw: 'G4' },
@@ -501,6 +560,8 @@
       { hole: 10, blow: 'C7', draw: 'A6' }
     ];
 
+    const VOCAL_NOTES = ['C5', 'B4', 'A4', 'G4', 'F4', 'E4', 'D4', 'C4', 'B3', 'A3', 'G3'];
+
     const FINGER_COLORS = {
       0: '#22c55e',
       1: '#f59e0b',
@@ -512,20 +573,19 @@
     const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
     const CHORD_LIBRARY = {
-      'C':   { validNotes: ['C', 'E', 'G'],  harmonicaTabs: [{ hole: 4, action: 'blow', note: 'C5' }, { hole: 5, action: 'blow', note: 'E5' }, { hole: 6, action: 'blow', note: 'G5' }], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }] },
-      'D':   { validNotes: ['D', 'F#', 'A'], harmonicaTabs: [{ hole: 4, action: 'draw', note: 'D5' }, { hole: 6, action: 'draw', note: 'A5' }], shapes: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
-      'Dm':  { validNotes: ['D', 'F', 'A'],  harmonicaTabs: [{ hole: 4, action: 'draw', note: 'D5' }, { hole: 5, action: 'draw', note: 'F5' }, { hole: 6, action: 'draw', note: 'A5' }], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }] },
-      'E':   { validNotes: ['E', 'G#', 'B'], harmonicaTabs: [{ hole: 5, action: 'blow', note: 'E5' }, { hole: 7, action: 'draw', note: 'B5' }], shapes: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
-      'Em':  { validNotes: ['E', 'G', 'B'],  harmonicaTabs: [{ hole: 2, action: 'blow', note: 'E4' }, { hole: 3, action: 'blow', note: 'G4' }, { hole: 3, action: 'draw', note: 'B4' }], shapes: [{ str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }] },
-      'F':   { validNotes: ['F', 'A', 'C'],  harmonicaTabs: [{ hole: 5, action: 'draw', note: 'F5' }, { hole: 6, action: 'draw', note: 'A5' }, { hole: 7, action: 'blow', note: 'C6' }], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }] },
-      'G':   { validNotes: ['G', 'B', 'D'],  harmonicaTabs: [{ hole: 2, action: 'draw', note: 'G4' }, { hole: 3, action: 'draw', note: 'B4' }, { hole: 4, action: 'draw', note: 'D5' }], shapes: [{ str: 4, fret: 2, finger: 1 }, { str: 5, fret: 3, finger: 2 }, { str: 0, fret: 3, finger: 3 }] },
-      'G7':  { validNotes: ['G', 'B', 'D', 'F'], harmonicaTabs: [{ hole: 2, action: 'draw', note: 'G4' }, { hole: 3, action: 'draw', note: 'B4' }, { hole: 4, action: 'draw', note: 'D5' }, { hole: 5, action: 'draw', note: 'F5' }], shapes: [{ str: 0, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 5, fret: 3, finger: 3 }] },
-      'A':   { validNotes: ['A', 'C#', 'E'], harmonicaTabs: [{ hole: 6, action: 'draw', note: 'A5' }, { hole: 5, action: 'blow', note: 'E5' }], shapes: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }] },
-      'Am':  { validNotes: ['A', 'C', 'E'],  harmonicaTabs: [{ hole: 6, action: 'draw', note: 'A5' }, { hole: 4, action: 'blow', note: 'C5' }, { hole: 5, action: 'blow', note: 'E5' }], shapes: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }] },
-      'Bm':  { validNotes: ['B', 'D', 'F#'], harmonicaTabs: [{ hole: 3, action: 'draw', note: 'B4' }, { hole: 4, action: 'draw', note: 'D5' }], shapes: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 3, fret: 4, finger: 3 }, { str: 2, fret: 4, finger: 4 }] }
+      'C':   { root: 'C', validNotes: ['C', 'E', 'G'],  guitar: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 4, fret: 3, finger: 3 }], ukulele: [{ str: 0, fret: 3, finger: 3 }], banjo: [{ str: 1, fret: 1, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }], mandolin: [{ str: 1, fret: 3, finger: 2 }, { str: 2, fret: 2, finger: 1 }], piano: ['C4', 'E4', 'G4'], harmonica: [{ hole: 4, action: 'blow', note: 'C5' }, { hole: 5, action: 'blow', note: 'E5' }, { hole: 6, action: 'blow', note: 'G5' }] },
+      'D':   { root: 'D', validNotes: ['D', 'F#', 'A'], guitar: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }], ukulele: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }], banjo: [{ str: 2, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 0, fret: 4, finger: 3 }], mandolin: [{ str: 3, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }], piano: ['D4', 'F#4', 'A4'], harmonica: [{ hole: 4, action: 'draw', note: 'D5' }, { hole: 6, action: 'draw', note: 'A5' }] },
+      'Dm':  { root: 'D', validNotes: ['D', 'F', 'A'],  guitar: [{ str: 0, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }], ukulele: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }], banjo: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 3, finger: 3 }, { str: 1, fret: 3, finger: 2 }], mandolin: [{ str: 3, fret: 2, finger: 2 }, { str: 0, fret: 1, finger: 1 }], piano: ['D4', 'F4', 'A4'], harmonica: [{ hole: 4, action: 'draw', note: 'D5' }, { hole: 5, action: 'draw', note: 'F5' }, { hole: 6, action: 'draw', note: 'A5' }] },
+      'E':   { root: 'E', validNotes: ['E', 'G#', 'B'], guitar: [{ str: 2, fret: 1, finger: 1 }, { str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }], ukulele: [{ str: 3, fret: 1, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 2, fret: 4, finger: 4 }], banjo: [{ str: 2, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 0, fret: 2, finger: 3 }], mandolin: [{ str: 3, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }], piano: ['E4', 'G#4', 'B4'], harmonica: [{ hole: 5, action: 'blow', note: 'E5' }, { hole: 7, action: 'draw', note: 'B5' }] },
+      'Em':  { root: 'E', validNotes: ['E', 'G', 'B'],  guitar: [{ str: 4, fret: 2, finger: 2 }, { str: 3, fret: 2, finger: 3 }], ukulele: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 2, fret: 4, finger: 3 }], banjo: [{ str: 3, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }], mandolin: [{ str: 2, fret: 2, finger: 1 }, { str: 1, fret: 2, finger: 2 }], piano: ['E4', 'G4', 'B4'], harmonica: [{ hole: 2, action: 'blow', note: 'E4' }, { hole: 3, action: 'blow', note: 'G4' }, { hole: 3, action: 'draw', note: 'B4' }] },
+      'F':   { root: 'F', validNotes: ['F', 'A', 'C'],  guitar: [{ str: 0, fret: 1, finger: 1 }, { str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 3, fret: 3, finger: 3 }], ukulele: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }], banjo: [{ str: 1, fret: 1, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 0, fret: 3, finger: 3 }], mandolin: [{ str: 1, fret: 3, finger: 2 }, { str: 0, fret: 1, finger: 1 }], piano: ['F4', 'A4', 'C5'], harmonica: [{ hole: 5, action: 'draw', note: 'F5' }, { hole: 6, action: 'draw', note: 'A5' }, { hole: 7, action: 'blow', note: 'C6' }] },
+      'G':   { root: 'G', validNotes: ['G', 'B', 'D'],  guitar: [{ str: 4, fret: 2, finger: 1 }, { str: 5, fret: 3, finger: 2 }, { str: 0, fret: 3, finger: 3 }], ukulele: [{ str: 2, fret: 2, finger: 1 }, { str: 0, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }], banjo: [{ str: 0, fret: 0, finger: 0 }, { str: 1, fret: 0, finger: 0 }, { str: 2, fret: 0, finger: 0 }], mandolin: [{ str: 1, fret: 2, finger: 1 }, { str: 0, fret: 3, finger: 2 }], piano: ['G4', 'B4', 'D5'], harmonica: [{ hole: 2, action: 'draw', note: 'G4' }, { hole: 3, action: 'draw', note: 'B4' }, { hole: 4, action: 'draw', note: 'D5' }] },
+      'A':   { root: 'A', validNotes: ['A', 'C#', 'E'], guitar: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }], ukulele: [{ str: 2, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }], banjo: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 2, finger: 3 }], mandolin: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }], piano: ['A4', 'C#5', 'E5'], harmonica: [{ hole: 6, action: 'draw', note: 'A5' }, { hole: 5, action: 'blow', note: 'E5' }] },
+      'Am':  { root: 'A', validNotes: ['A', 'C', 'E'],  guitar: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }], ukulele: [{ str: 3, fret: 2, finger: 2 }], banjo: [{ str: 1, fret: 1, finger: 1 }, { str: 3, fret: 2, finger: 2 }, { str: 2, fret: 2, finger: 3 }], mandolin: [{ str: 3, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 2 }, { str: 1, fret: 3, finger: 3 }], piano: ['A4', 'C5', 'E5'], harmonica: [{ hole: 6, action: 'draw', note: 'A5' }, { hole: 4, action: 'blow', note: 'C5' }, { hole: 5, action: 'blow', note: 'E5' }] },
+      'Bm':  { root: 'B', validNotes: ['B', 'D', 'F#'], guitar: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 3, finger: 2 }, { str: 3, fret: 4, finger: 3 }, { str: 2, fret: 4, finger: 4 }], ukulele: [{ str: 0, fret: 2, finger: 1 }, { str: 1, fret: 2, finger: 1 }, { str: 2, fret: 2, finger: 1 }, { str: 3, fret: 4, finger: 3 }], banjo: [{ str: 1, fret: 3, finger: 1 }, { str: 2, fret: 4, finger: 2 }, { str: 0, fret: 4, finger: 3 }], mandolin: [{ str: 3, fret: 4, finger: 2 }, { str: 1, fret: 2, finger: 1 }], piano: ['B4', 'D5', 'F#5'], harmonica: [{ hole: 3, action: 'draw', note: 'B4' }, { hole: 4, action: 'draw', note: 'D5' }] }
     };
 
-    let instrument = 'guitar'; // 'guitar' | 'harmonica'
+    let instrument = 'guitar';
     let gameMode = 'learn';
     let cableConnected = false;
     let guideSoundEnabled = true;
@@ -555,23 +615,49 @@
       r: Math.random() * 1.8 + 0.8
     }));
 
-    // Seleção de Instrumento (Violão ou Gaita de Boca)
+    function isStringInstrument(inst) {
+      return Boolean(STRING_INSTRUMENTS[inst]);
+    }
+
     document.querySelectorAll('.inst-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.inst-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         instrument = btn.dataset.inst;
 
-        if (instrument === 'harmonica') {
-          instBadge.textContent = '🎵 GAITA';
-          guitarHandGuide.style.display = 'none';
-          harmonicaGuide.style.display = 'flex';
-          cableToggleBtn.style.opacity = '0.5';
-        } else {
-          instBadge.textContent = '🎸 VIOLÃO';
+        const labels = {
+          guitar: '🎸 VIOLÃO',
+          electric: '⚡ GUITARRA',
+          bass: '🎸 BAIXO',
+          ukulele: '🏝️ UKULELE',
+          banjo: '🪕 BANJO',
+          mandolin: '🎻 BANDOLIM',
+          violin: '🎻 VIOLINO',
+          piano: '🎹 PIANO',
+          harmonica: '🎵 GAITA',
+          vocals: '🎤 CANTO'
+        };
+        instBadge.textContent = labels[instrument];
+
+        if (isStringInstrument(instrument)) {
           guitarHandGuide.style.display = 'flex';
-          harmonicaGuide.style.display = 'none';
+          altInstrumentGuide.style.display = 'none';
           cableToggleBtn.style.opacity = '1';
+        } else {
+          guitarHandGuide.style.display = 'none';
+          altInstrumentGuide.style.display = 'flex';
+          cableToggleBtn.style.opacity = '0.5';
+
+          if (instrument === 'harmonica') {
+            altGuideLine1.textContent = '↑ SOPRAR (Blow)';
+            altGuideLine2.textContent = '↓ ASPIRAR (Draw)';
+          } else if (instrument === 'piano') {
+            altGuideLine1.textContent = '⬜ TECLA BRANCA';
+            altGuideLine2.textContent = '⬛ SUSTENIDO (#)';
+          } else {
+            altGuideLine1.textContent = '🎤 AFINAÇÃO VOCAL';
+            altGuideLine2.textContent = 'Mantenha a nota';
+          }
         }
       });
     });
@@ -585,18 +671,36 @@
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    // Sintetizador de Violão (Karplus-Strong) ou Gaita de Boca (Palheta Livre)
+    // Som de feedback ao acertar notas/combos
+    function playHitSfx(isMilestone = false) {
+      if (!guideSoundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isMilestone ? 880 : 660, now);
+      osc.frequency.exponentialRampToValueAtTime(isMilestone ? 1320 : 990, now + 0.08);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    }
+
+    // Sintetizador dedicado para cada um dos 10 instrumentos
     function playInstrumentNote(noteName, delaySec = 0) {
       if (!guideSoundEnabled || !audioCtx) return;
 
-      if (sampleCache[noteName] === undefined) {
-        const audio = new Audio(`sounds/${noteName}.mp3`);
-        audio.addEventListener('canplaythrough', () => { sampleCache[noteName] = `sounds/${noteName}.mp3`; }, { once: true });
-        audio.addEventListener('error', () => { sampleCache[noteName] = null; }, { once: true });
+      const cacheKey = `${instrument}_${noteName}`;
+      if (sampleCache[cacheKey] === undefined) {
+        const audio = new Audio(`sounds/${instrument}/${noteName}.ogg`);
+        audio.addEventListener('canplaythrough', () => { sampleCache[cacheKey] = `sounds/${instrument}/${noteName}.ogg`; }, { once: true });
+        audio.addEventListener('error', () => { sampleCache[cacheKey] = null; }, { once: true });
       }
-      if (sampleCache[noteName]) {
+      if (sampleCache[cacheKey]) {
         setTimeout(() => {
-          const el = new Audio(sampleCache[noteName]);
+          const el = new Audio(sampleCache[cacheKey]);
           el.volume = 0.85;
           el.play().catch(() => {});
         }, delaySec * 1000);
@@ -606,41 +710,90 @@
       const freq = noteToFreq(noteName);
       const now = audioCtx.currentTime + delaySec;
 
-      if (instrument === 'harmonica') {
-        // Timbre de palheta livre metálica da gaita de boca (onda dente de serra + filtro formante)
-        const osc1 = audioCtx.createOscillator();
+      if (instrument === 'piano') {
+        const osc = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc2.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.36, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + 1.25);
+        osc2.stop(now + 1.25);
+      } else if (instrument === 'electric') {
+        // Guitarra elétrica com overdrive suave
+        const osc = audioCtx.createOscillator();
+        const shaper = audioCtx.createWaveShaper();
         const filter = audioCtx.createBiquadFilter();
         const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
 
-        osc1.type = 'sawtooth';
-        osc2.type = 'square';
-        osc1.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * 1.003, now); // Leve batimento de palheta
+        const curve = new Float32Array(256);
+        for (let i = 0; i < 256; i++) {
+          const x = (i * 2) / 256 - 1;
+          curve[i] = Math.tanh(x * 3.5);
+        }
+        shaper.curve = curve;
 
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(freq * 2.2, now);
-        filter.Q.setValueAtTime(2.5, now);
-
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2200, now);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.24, now + 0.04);
-        gain.gain.setValueAtTime(0.20, now + 0.45);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
 
-        osc1.connect(filter);
-        osc2.connect(filter);
+        osc.connect(shaper);
+        shaper.connect(filter);
         filter.connect(gain);
         gain.connect(audioCtx.destination);
-
+        osc.start(now);
+        osc.stop(now + 1.15);
+      } else if (instrument === 'violin') {
+        // Arco contínuo de violino com ataque gradual
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * 3.0, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      } else if (instrument === 'harmonica' || instrument === 'vocals') {
+        const osc1 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc1.type = instrument === 'harmonica' ? 'sawtooth' : 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * (instrument === 'harmonica' ? 3.2 : 2.0), now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.26, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        osc1.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
         osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + 0.78);
-        osc2.stop(now + 0.78);
+        osc1.stop(now + 0.9);
       } else {
-        // Timbre de corda de violão (Karplus-Strong)
+        // Cordas dedilhadas (Violão, Baixo, Ukulele, Banjo, Bandolim)
         const sampleRate = audioCtx.sampleRate;
         const period = Math.max(2, Math.round(sampleRate / freq));
-        const duration = 1.5;
+        const duration = instrument === 'bass' ? 1.8 : (instrument === 'banjo' || instrument === 'mandolin' ? 0.9 : 1.4);
         const totalSamples = Math.floor(sampleRate * duration);
         const audioBuffer = audioCtx.createBuffer(1, totalSamples, sampleRate);
         const data = audioBuffer.getChannelData(0);
@@ -649,7 +802,7 @@
         for (let i = 0; i < period; i++) ring[i] = (Math.random() * 2 - 1);
 
         let idx = 0;
-        const decay = 0.994;
+        const decay = instrument === 'bass' ? 0.996 : (instrument === 'banjo' ? 0.988 : 0.993);
         for (let i = 0; i < totalSamples; i++) {
           const nextIdx = (idx + 1) % period;
           const avg = 0.5 * (ring[idx] + ring[nextIdx]) * decay;
@@ -661,7 +814,7 @@
         const src = audioCtx.createBufferSource();
         src.buffer = audioBuffer;
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.42, now);
+        gain.gain.setValueAtTime(0.45, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         src.connect(gain);
         gain.connect(audioCtx.destination);
@@ -669,19 +822,25 @@
       }
     }
 
-    function playGuitarChord(chordName) {
+    function playChordGuide(chordName) {
       if (!guideSoundEnabled || !audioCtx) return;
       const info = getChordData(chordName);
-      const openMidi = [64, 59, 55, 50, 45, 40];
-      const sorted = [...info.shapes].sort((a, b) => b.str - a.str);
-      sorted.forEach((sh, index) => {
-        const midi = openMidi[sh.str] + sh.fret;
-        const noteName = NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
-        playInstrumentNote(noteName, index * 0.055);
-      });
+      if (instrument === 'piano') {
+        info.piano.forEach((n, i) => playInstrumentNote(n, i * 0.04));
+      } else if (isStringInstrument(instrument)) {
+        const strs = STRING_INSTRUMENTS[instrument];
+        const shapeList = info[instrument] || info.guitar;
+        const sorted = [...shapeList].sort((a, b) => b.str - a.str);
+        sorted.forEach((sh, i) => {
+          if (strs[sh.str]) {
+            const midi = strs[sh.str].midi + sh.fret;
+            playInstrumentNote(NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1), i * 0.05);
+          }
+        });
+      }
     }
 
-    // Clique na tela para testar o som das cordas (Violão) ou dos furos (Gaita)
+    // Clique na pista para testar cada corda, tecla ou furo
     canvas.addEventListener('pointerdown', (e) => {
       if (!audioCtx) return;
       const rect = canvas.getBoundingClientRect();
@@ -698,12 +857,27 @@
             playInstrumentNote(hObj.blow);
             currentCenterPill = `Furo ${hObj.hole}↑ (${hObj.blow})`;
           }
+        } else if (instrument === 'piano') {
+          const rowH = boardHeight / (PIANO_KEYS.length + 1);
+          const idx = Math.round((y - boardTop) / rowH) - 1;
+          if (idx >= 0 && idx < PIANO_KEYS.length) {
+            playInstrumentNote(PIANO_KEYS[idx].note);
+            currentCenterPill = PIANO_KEYS[idx].note;
+          }
+        } else if (instrument === 'vocals') {
+          const rowH = boardHeight / (VOCAL_NOTES.length + 1);
+          const idx = Math.round((y - boardTop) / rowH) - 1;
+          if (idx >= 0 && idx < VOCAL_NOTES.length) {
+            playInstrumentNote(VOCAL_NOTES[idx]);
+            currentCenterPill = VOCAL_NOTES[idx];
+          }
         } else {
-          const stringSpacing = boardHeight / 7;
-          const idx = Math.round((y - boardTop) / stringSpacing) - 1;
-          if (idx >= 0 && idx < 6) {
-            playInstrumentNote(STRINGS[idx].name);
-            currentCenterPill = `${STRINGS[idx].label} (${STRINGS[idx].name})`;
+          const strs = STRING_INSTRUMENTS[instrument];
+          const spacing = boardHeight / (strs.length + 1);
+          const idx = Math.round((y - boardTop) / spacing) - 1;
+          if (idx >= 0 && idx < strs.length) {
+            playInstrumentNote(strs[idx].name);
+            currentCenterPill = `${strs[idx].label} (${strs[idx].name})`;
           }
         }
       }
@@ -738,7 +912,14 @@
     }
 
     function getChordData(chordName) {
-      if (CHORD_LIBRARY[chordName]) return CHORD_LIBRARY[chordName];
+      if (CHORD_LIBRARY[chordName]) {
+        const base = CHORD_LIBRARY[chordName];
+        return {
+          ...base,
+          electric: base.guitar,
+          violin: base.mandolin
+        };
+      }
       const rootMatch = chordName.match(/^([A-G]#?)(m)?/);
       const root = rootMatch ? rootMatch[1] : 'C';
       const isMinor = Boolean(rootMatch && rootMatch[2]);
@@ -748,18 +929,31 @@
       const validNotes = [NOTE_NAMES[rootIdx], NOTE_NAMES[thirdIdx], NOTE_NAMES[fifthIdx]];
 
       const fretOnE = (rootIdx - 4 + 12) % 12;
-      const fret = fretOnE === 0 ? 0 : fretOnE;
+      const fallbackStr = [
+        { str: 3, fret: fretOnE % 5, finger: 1 },
+        { str: 2, fret: (fretOnE + 2) % 6, finger: 3 }
+      ];
       return {
+        root,
         validNotes,
-        harmonicaTabs: [
+        guitar: [
+          { str: 5, fret: fretOnE, finger: fretOnE > 0 ? 1 : 0 },
+          { str: 4, fret: fretOnE + 2, finger: 3 },
+          { str: 3, fret: fretOnE + 2, finger: 4 }
+        ],
+        electric: [
+          { str: 5, fret: fretOnE, finger: fretOnE > 0 ? 1 : 0 },
+          { str: 4, fret: fretOnE + 2, finger: 3 }
+        ],
+        ukulele: fallbackStr,
+        banjo: fallbackStr,
+        mandolin: fallbackStr,
+        violin: fallbackStr,
+        piano: [`${root}4`, `${NOTE_NAMES[thirdIdx]}4`, `${NOTE_NAMES[fifthIdx]}4`],
+        harmonica: [
           { hole: 4, action: 'blow', note: 'C5' },
           { hole: 4, action: 'draw', note: 'D5' },
           { hole: 5, action: 'blow', note: 'E5' }
-        ],
-        shapes: [
-          { str: 5, fret, finger: fret > 0 ? 1 : 0 },
-          { str: 4, fret: fret + 2, finger: 3 },
-          { str: 3, fret: fret + 2, finger: 4 }
         ]
       };
     }
@@ -796,13 +990,12 @@
       const secondsPerChord = (60 / bpm) * 4;
 
       if (instrument === 'harmonica') {
-        // Converte cada acorde numa sequência de furos da gaita (arpejo)
         const chart = [];
         chords.forEach((chordName, idx) => {
           const info = getChordData(chordName);
           const baseTime = 1.5 + idx * secondsPerChord;
-          const step = secondsPerChord / info.harmonicaTabs.length;
-          info.harmonicaTabs.forEach((tab, tIdx) => {
+          const step = secondsPerChord / info.harmonica.length;
+          info.harmonica.forEach((tab, tIdx) => {
             chart.push({
               time: Number((baseTime + tIdx * step).toFixed(2)),
               type: 'harmonica',
@@ -814,6 +1007,17 @@
           });
         });
         loadedCoverChart = chart;
+      } else if (instrument === 'bass' || instrument === 'vocals' || instrument === 'violin') {
+        loadedCoverChart = chords.map((chordName, idx) => {
+          const info = getChordData(chordName);
+          const octave = instrument === 'bass' ? '2' : '4';
+          return {
+            time: Number((1.5 + idx * secondsPerChord).toFixed(2)),
+            type: 'note',
+            note: `${info.root}${octave}`,
+            chordContext: chordName
+          };
+        });
       } else {
         loadedCoverChart = chords.map((chordName, idx) => ({
           time: Number((1.5 + idx * secondsPerChord).toFixed(2)),
@@ -879,10 +1083,10 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // Faixa de frequência ampliada até 2400Hz para captar os agudos da gaita (C7 = 2093Hz)
     function freqToNote(freq) {
-      const maxFreq = instrument === 'harmonica' ? 2400 : 1200;
-      if (freq < 70 || freq > maxFreq) return null;
+      const minFreq = instrument === 'bass' ? 38 : 70;
+      const maxFreq = (instrument === 'harmonica' || instrument === 'piano' || instrument === 'violin' || instrument === 'mandolin') ? 2600 : 1300;
+      if (freq < minFreq || freq > maxFreq) return null;
       const noteNum = 12 * (Math.log(freq / 440) / Math.log(2)) + 69;
       const rounded = Math.round(noteNum);
       const name = NOTE_NAMES[rounded % 12];
@@ -896,7 +1100,7 @@
       for (let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
       rms = Math.sqrt(rms / SIZE);
 
-      const noiseGate = (cableConnected && instrument === 'guitar') ? 0.006 : 0.015;
+      const noiseGate = (cableConnected && isStringInstrument(instrument)) ? 0.006 : 0.015;
       if (rms < noiseGate) return -1;
 
       let r1 = 0, r2 = SIZE - 1, thres = 0.2;
@@ -936,7 +1140,7 @@
       }
       mediaStream = await navigator.mediaDevices.getUserMedia({
         audio: {
-          echoCancellation: !(cableConnected && instrument === 'guitar'),
+          echoCancellation: !(cableConnected && isStringInstrument(instrument)),
           noiseSuppression: false,
           autoGainControl: false
         }
@@ -944,7 +1148,7 @@
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const source = audioCtx.createMediaStreamSource(mediaStream);
       analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 2048;
+      analyser.fftSize = instrument === 'bass' ? 4096 : 2048;
       buffer = new Float32Array(analyser.fftSize);
       source.connect(analyser);
 
@@ -953,39 +1157,41 @@
       }
     }
 
-    // Mapeia nota para posição no Violão
-    function getGuitarNotePosition(noteName) {
-      const openNotes = [
-        { str: 0, midi: 64 },
-        { str: 1, midi: 59 },
-        { str: 2, midi: 55 },
-        { str: 3, midi: 50 },
-        { str: 4, midi: 45 },
-        { str: 5, midi: 40 }
-      ];
+    function getNotePosition(noteName) {
       const match = noteName.match(/^([A-G]#?)(\d)$/);
-      if (!match) return { stringIndex: 5, fret: 0, finger: 0 };
-      const semitone = NOTE_NAMES.indexOf(match[1]);
-      const octave = parseInt(match[2], 10);
+      const semitone = match ? NOTE_NAMES.indexOf(match[1]) : 0;
+      const octave = match ? parseInt(match[2], 10) : 4;
       const midi = (octave + 1) * 12 + semitone;
 
-      for (let s of openNotes) {
-        const fret = midi - s.midi;
-        if (fret >= 0 && fret <= 4) {
-          return { stringIndex: s.str, fret, finger: fret };
+      if (instrument === 'piano') {
+        let idx = PIANO_KEYS.findIndex(k => k.note === noteName);
+        if (idx === -1) idx = PIANO_KEYS.findIndex(k => k.note.startsWith(NOTE_NAMES[semitone]));
+        return { laneIndex: idx !== -1 ? idx : 6, label: noteName, finger: 1 };
+      }
+
+      if (instrument === 'vocals') {
+        let idx = VOCAL_NOTES.findIndex(v => v === noteName);
+        if (idx === -1) idx = VOCAL_NOTES.findIndex(v => v.startsWith(NOTE_NAMES[semitone]));
+        return { laneIndex: idx !== -1 ? idx : 5, label: noteName, finger: 2 };
+      }
+
+      const strs = STRING_INSTRUMENTS[instrument] || STRING_INSTRUMENTS.guitar;
+      for (let i = 0; i < strs.length; i++) {
+        const fret = midi - strs[i].midi;
+        if (fret >= 0 && fret <= 5) {
+          return { stringIndex: i, fret, finger: Math.min(4, fret) };
         }
       }
-      const fret6 = Math.max(0, midi - 40);
-      return { stringIndex: 5, fret: fret6, finger: Math.min(4, Math.max(1, fret6 % 4 || 4)) };
+      const lastStr = strs.length - 1;
+      const fretLast = Math.max(0, midi - strs[lastStr].midi);
+      return { stringIndex: lastStr, fret: fretLast, finger: Math.min(4, Math.max(1, fretLast % 4 || 4)) };
     }
 
-    // Mapeia nota para Furo + Soprar/Aspirar na Gaita
     function getHarmonicaPosition(noteName) {
       for (const h of HARMONICA_HOLES) {
         if (h.blow === noteName) return { hole: h.hole, action: 'blow', note: noteName };
         if (h.draw === noteName) return { hole: h.hole, action: 'draw', note: noteName };
       }
-      // Fallback por nome base da nota (sem oitava) nos furos centrais (3 a 6)
       const base = noteName.replace(/\d+$/, '');
       for (let i = 2; i <= 6; i++) {
         const h = HARMONICA_HOLES[i];
@@ -1028,27 +1234,29 @@
                 });
                 currentCenterPill = `${hPos.hole}${hPos.action === 'blow' ? '↑' : '↓'}`;
               } else {
-                const pos = getGuitarNotePosition(note);
+                const pos = getNotePosition(note);
                 recordedCover.push({
                   time: Number(elapsedSec.toFixed(2)),
                   type: 'note',
                   note: note,
                   stringIndex: pos.stringIndex,
-                  fret: pos.fret,
+                  laneIndex: pos.laneIndex,
+                  fret: pos.fret ?? 0,
                   finger: pos.finger
                 });
                 notes.push({
                   type: 'note',
                   stringIndex: pos.stringIndex,
+                  laneIndex: pos.laneIndex,
                   targetNote: note,
-                  fret: pos.fret,
+                  fret: pos.fret ?? 0,
                   finger: pos.finger,
                   x: 110,
                   hit: false,
                   missed: false,
                   isRecordingVisual: true
                 });
-                currentCenterPill = String(pos.fret);
+                currentCenterPill = note;
               }
               lastRecordedNote = note;
               lastRecordTime = now;
@@ -1065,7 +1273,6 @@
 
     function spawnRandomNote() {
       if (instrument === 'harmonica') {
-        // Foca nos furos centrais mais tocados (furos 3 a 7)
         const hObj = HARMONICA_HOLES[2 + Math.floor(Math.random() * 5)];
         const isBlow = Math.random() > 0.45;
         notes.push({
@@ -1078,12 +1285,38 @@
           missed: false,
           playedGuide: false
         });
+      } else if (instrument === 'piano') {
+        const whites = PIANO_KEYS.map((k, idx) => ({ ...k, idx })).filter(k => !k.black);
+        const pick = whites[Math.floor(Math.random() * whites.length)];
+        notes.push({
+          type: 'note',
+          laneIndex: pick.idx,
+          targetNote: pick.note,
+          finger: 1,
+          x: canvas.width + 30,
+          hit: false,
+          missed: false,
+          playedGuide: false
+        });
+      } else if (instrument === 'vocals') {
+        const idx = 2 + Math.floor(Math.random() * 6);
+        notes.push({
+          type: 'note',
+          laneIndex: idx,
+          targetNote: VOCAL_NOTES[idx],
+          finger: 2,
+          x: canvas.width + 30,
+          hit: false,
+          missed: false,
+          playedGuide: false
+        });
       } else {
-        const stringIndex = Math.floor(Math.random() * STRINGS.length);
+        const strs = STRING_INSTRUMENTS[instrument];
+        const stringIndex = Math.floor(Math.random() * strs.length);
         notes.push({
           type: 'note',
           stringIndex,
-          targetNote: STRINGS[stringIndex].name,
+          targetNote: strs[stringIndex].name,
           fret: 0,
           finger: 0,
           x: canvas.width + 30,
@@ -1103,16 +1336,12 @@
       }
 
       if (instrument === 'harmonica') {
-        // Pista metálica da Gaita de Boca (10 canais/furos horizontais)
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(0, boardTop, w, boardHeight);
-
-        // Moldura cromada superior e inferior da gaita
         ctx.fillStyle = '#94a3b8';
         ctx.fillRect(0, boardTop, w, 5);
         ctx.fillRect(0, boardTop + boardHeight - 5, w, 5);
 
-        // Zona de sopro/aspiração na esquerda
         ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
         ctx.fillRect(hitX - 24, boardTop, 48, boardHeight);
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
@@ -1125,9 +1354,6 @@
         const rowH = boardHeight / 11;
         for (let i = 0; i < 10; i++) {
           const y = boardTop + rowH * (i + 1);
-          const holeNum = i + 1;
-
-          // Linha divisória sutil de cada canal
           ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -1135,20 +1361,89 @@
           ctx.lineTo(w, y);
           ctx.stroke();
 
-          // Orifício quadrado na linha de acerto (parecendo os furos da gaita)
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
           ctx.lineWidth = 1.5;
           ctx.strokeRect(hitX - 11, y - 7, 22, 14);
 
-          // Número do furo (1 a 10) na esquerda
           ctx.fillStyle = '#e2e8f0';
           ctx.font = 'bold 11px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(String(holeNum), 24, y + 4);
+          ctx.fillText(String(i + 1), 24, y + 4);
+        }
+      } else if (instrument === 'piano') {
+        ctx.fillStyle = '#1e2433';
+        ctx.fillRect(0, boardTop, w, boardHeight);
+
+        const rowH = boardHeight / (PIANO_KEYS.length + 1);
+        for (let i = 0; i < PIANO_KEYS.length; i++) {
+          const k = PIANO_KEYS[i];
+          const y = boardTop + rowH * (i + 1);
+
+          if (k.black) {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+            ctx.fillRect(0, y - rowH * 0.45, w, rowH * 0.9);
+          }
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+
+          ctx.fillStyle = k.black ? '#0f172a' : '#f8fafc';
+          ctx.fillRect(6, y - rowH * 0.42, k.black ? 36 : 46, rowH * 0.84);
+          ctx.fillStyle = k.black ? '#fff' : '#0f172a';
+          ctx.font = 'bold 9px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(k.label, 10, y + 3);
+        }
+
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(hitX, boardTop);
+        ctx.lineTo(hitX, boardTop + boardHeight);
+        ctx.stroke();
+      } else if (instrument === 'vocals') {
+        ctx.fillStyle = '#192236';
+        ctx.fillRect(0, boardTop, w, boardHeight);
+
+        const rowH = boardHeight / (VOCAL_NOTES.length + 1);
+        for (let i = 0; i < VOCAL_NOTES.length; i++) {
+          const y = boardTop + rowH * (i + 1);
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(VOCAL_NOTES[i], 26, y + 3);
+        }
+
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(hitX, boardTop);
+        ctx.lineTo(hitX, boardTop + boardHeight);
+        ctx.stroke();
+
+        if (currentDetectedNote) {
+          const vPos = getNotePosition(currentDetectedNote);
+          const vy = boardTop + rowH * (vPos.laneIndex + 1);
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath();
+          ctx.arc(hitX, vy, 9, 0, Math.PI * 2);
+          ctx.fill();
         }
       } else {
-        // Braço do Violão / Guitarra (6 cordas)
-        ctx.fillStyle = '#333333';
+        // Instrumentos de Cordas (Violão, Guitarra, Baixo, Ukulele, Banjo, Bandolim, Violino)
+        const strs = STRING_INSTRUMENTS[instrument];
+        ctx.fillStyle = instrument === 'violin' ? '#451a03' : '#333333';
         ctx.fillRect(0, boardTop, w, boardHeight);
 
         ctx.fillStyle = '#222222';
@@ -1164,10 +1459,10 @@
         ctx.lineTo(hitX, boardTop + boardHeight);
         ctx.stroke();
 
-        const stringSpacing = boardHeight / 7;
-        for (let i = 0; i < 6; i++) {
-          const y = boardTop + stringSpacing * (i + 1);
-          const str = STRINGS[i];
+        const spacing = boardHeight / (strs.length + 1);
+        for (let i = 0; i < strs.length; i++) {
+          const y = boardTop + spacing * (i + 1);
+          const str = strs[i];
 
           if (!str.wound) {
             ctx.strokeStyle = '#e5e7eb';
@@ -1202,15 +1497,14 @@
           ctx.arc(hitX, y, 13, 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-          ctx.font = 'bold 11px sans-serif';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          ctx.font = 'bold 12px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(str.label, 24, y + 4);
         }
       }
 
-      // Pílula indicadora na base do braço/gaita
-      const pillW = 96;
+      const pillW = 98;
       const pillH = 22;
       const pillX = w / 2 - pillW / 2;
       const pillY = boardTop + boardHeight - pillH / 2 - 4;
@@ -1232,8 +1526,7 @@
         const detectedBase = currentDetectedNote.replace(/\d+$/, '');
         return n.validNotes.includes(detectedBase);
       }
-      // Para gaita, aceita a nota exata ou mesma nota uma oitava acima/abaixo para facilitar sopro
-      if (n.type === 'harmonica') {
+      if (n.type === 'harmonica' || instrument === 'vocals' || instrument === 'piano') {
         return currentDetectedNote === n.targetNote ||
                currentDetectedNote.replace(/\d+$/, '') === n.targetNote.replace(/\d+$/, '');
       }
@@ -1254,8 +1547,6 @@
       const h = canvas.height;
       const boardTop = h * 0.14;
       const boardHeight = h * 0.62;
-      const stringSpacing = boardHeight / 7;
-      const holeSpacing = boardHeight / 11;
       const hitX = 110;
 
       ctx.clearRect(0, 0, w, h);
@@ -1272,12 +1563,12 @@
           } else if (nextItem.type === 'chord') {
             currentCenterPill = nextItem.chord;
           } else {
-            currentCenterPill = String(nextItem.fret ?? 0);
+            currentCenterPill = nextItem.targetNote;
           }
 
           if (!nextItem.playedGuide) {
             nextItem.playedGuide = true;
-            if (nextItem.type === 'chord') playGuitarChord(nextItem.chord);
+            if (nextItem.type === 'chord') playChordGuide(nextItem.chord);
             else playInstrumentNote(nextItem.targetNote);
           }
         }
@@ -1306,12 +1597,13 @@
                 missed: false,
                 playedGuide: false
               });
-            } else if (item.type === 'chord' || item.chord) {
+            } else if ((item.type === 'chord' || item.chord) && (isStringInstrument(instrument) && instrument !== 'bass' && instrument !== 'violin' || instrument === 'piano')) {
               const chordInfo = getChordData(item.chord);
               notes.push({
                 type: 'chord',
                 chord: item.chord,
-                shapes: chordInfo.shapes,
+                shapes: chordInfo[instrument] || chordInfo.guitar,
+                pianoNotes: chordInfo.piano,
                 validNotes: chordInfo.validNotes,
                 x: w + 40,
                 hit: false,
@@ -1319,13 +1611,16 @@
                 playedGuide: false
               });
             } else {
-              const pos = getGuitarNotePosition(item.note);
+              const noteStr = item.note || `${getChordData(item.chord || 'C').root}${instrument === 'bass' ? '2' : '4'}`;
+              const pos = getNotePosition(noteStr);
               notes.push({
                 type: 'note',
                 stringIndex: item.stringIndex ?? pos.stringIndex,
-                targetNote: item.note,
-                fret: item.fret ?? pos.fret,
+                laneIndex: item.laneIndex ?? pos.laneIndex,
+                targetNote: noteStr,
+                fret: item.fret ?? pos.fret ?? 0,
                 finger: item.finger ?? pos.finger,
+                chordContext: item.chordContext || '',
                 x: w + 30,
                 hit: false,
                 missed: false,
@@ -1361,6 +1656,7 @@
               combo++;
               scoreEl.textContent = score;
               comboEl.textContent = combo;
+              playHitSfx(combo % 10 === 0);
             }
           }
 
@@ -1373,14 +1669,13 @@
 
         if (!n.hit) {
           if (n.type === 'harmonica') {
+            const holeSpacing = boardHeight / 11;
             const y = boardTop + holeSpacing * n.hole;
             const isBlow = n.action === 'blow';
-            // Azul ciano para Soprar (↑) e Laranja vivo para Aspirar (↓)
             ctx.fillStyle = n.missed ? '#52525b' : (isBlow ? '#0284c7' : '#ea580c');
             ctx.beginPath();
             ctx.roundRect(n.x - 20, y - 10, 40, 20, 6);
             ctx.fill();
-
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 1.4;
             ctx.stroke();
@@ -1388,8 +1683,7 @@
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 11px sans-serif';
             ctx.textAlign = 'center';
-            const label = `${n.hole}${isBlow ? '↑' : '↓'}`;
-            ctx.fillText(label, n.x, y + 4);
+            ctx.fillText(`${n.hole}${isBlow ? '↑' : '↓'}`, n.x, y + 4);
 
             if (n.chordContext) {
               ctx.fillStyle = '#fde047';
@@ -1410,38 +1704,72 @@
             ctx.textAlign = 'center';
             ctx.fillText(n.chord, n.x, boardTop - 6);
 
-            for (const sh of n.shapes) {
-              const sy = boardTop + stringSpacing * (sh.str + 1);
-              ctx.fillStyle = n.missed ? '#52525b' : (FINGER_COLORS[sh.finger] || '#22c55e');
-              ctx.beginPath();
-              ctx.arc(n.x, sy, 10, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.strokeStyle = '#fff';
-              ctx.lineWidth = 1.2;
-              ctx.stroke();
+            if (instrument === 'piano') {
+              const rowH = boardHeight / (PIANO_KEYS.length + 1);
+              for (const pNote of (n.pianoNotes || [])) {
+                const kIdx = PIANO_KEYS.findIndex(k => k.note === pNote);
+                if (kIdx !== -1) {
+                  const sy = boardTop + rowH * (kIdx + 1);
+                  ctx.fillStyle = '#0ea5e9';
+                  ctx.beginPath();
+                  ctx.roundRect(n.x - 16, sy - 7, 32, 14, 5);
+                  ctx.fill();
+                }
+              }
+            } else {
+              const strs = STRING_INSTRUMENTS[instrument] || STRING_INSTRUMENTS.guitar;
+              const spacing = boardHeight / (strs.length + 1);
+              for (const sh of n.shapes) {
+                if (sh.str < strs.length) {
+                  const sy = boardTop + spacing * (sh.str + 1);
+                  ctx.fillStyle = n.missed ? '#52525b' : (FINGER_COLORS[sh.finger] || '#22c55e');
+                  ctx.beginPath();
+                  ctx.arc(n.x, sy, 10, 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.strokeStyle = '#fff';
+                  ctx.lineWidth = 1.2;
+                  ctx.stroke();
 
-              ctx.fillStyle = '#fff';
-              ctx.font = 'bold 10px sans-serif';
-              ctx.fillText(String(sh.fret), n.x, sy + 3.5);
+                  ctx.fillStyle = '#fff';
+                  ctx.font = 'bold 10px sans-serif';
+                  ctx.fillText(String(sh.fret), n.x, sy + 3.5);
+                }
+              }
             }
           } else {
-            const y = boardTop + stringSpacing * (n.stringIndex + 1);
-            const badgeColor = n.missed ? '#52525b' : (FINGER_COLORS[n.finger ?? 0] || '#22c55e');
+            let y;
+            if (instrument === 'piano') {
+              const rowH = boardHeight / (PIANO_KEYS.length + 1);
+              y = boardTop + rowH * ((n.laneIndex ?? 6) + 1);
+            } else if (instrument === 'vocals') {
+              const rowH = boardHeight / (VOCAL_NOTES.length + 1);
+              y = boardTop + rowH * ((n.laneIndex ?? 5) + 1);
+            } else {
+              const strs = STRING_INSTRUMENTS[instrument] || STRING_INSTRUMENTS.guitar;
+              const spacing = boardHeight / (strs.length + 1);
+              y = boardTop + spacing * ((n.stringIndex ?? 0) + 1);
+            }
 
+            const badgeColor = n.missed ? '#52525b' : (FINGER_COLORS[n.finger ?? 0] || '#22c55e');
             ctx.fillStyle = badgeColor;
             ctx.beginPath();
-            ctx.roundRect(n.x - 18, y - 13, 36, 26, 8);
+            ctx.roundRect(n.x - 20, y - 12, 40, 24, 8);
             ctx.fill();
-
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 12px sans-serif';
+            ctx.font = 'bold 11px sans-serif';
             ctx.textAlign = 'center';
-            const labelText = n.fret > 0 ? `${n.fret}` : n.targetNote;
+            const labelText = (n.fret && n.fret > 0) ? `${n.fret}` : n.targetNote;
             ctx.fillText(labelText, n.x, y + 4);
+
+            if (n.chordContext) {
+              ctx.fillStyle = '#fde047';
+              ctx.font = 'bold 11px sans-serif';
+              ctx.fillText(n.chordContext, n.x, boardTop - 6);
+            }
           }
         }
 
@@ -1454,10 +1782,7 @@
         ctx.fillStyle = '#fde047';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
-        const promptMsg = instrument === 'harmonica'
-          ? '⏸️ Sopre (↑) ou Aspire (↓) o furo indicado para avançar'
-          : '⏸️ Toque a nota ou acorde na linha para avançar';
-        ctx.fillText(promptMsg, w / 2, boardTop - 24);
+        ctx.fillText('⏸️ Toque ou cante a nota destacada na linha para avançar', w / 2, boardTop - 24);
       }
 
       requestAnimationFrame(gameLoop);
